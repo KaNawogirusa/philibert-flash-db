@@ -1,0 +1,675 @@
+(function () {
+  "use strict";
+
+  const state = {
+    db: null,
+    activeTab: "weekly",
+    viewMode: "table", // 'table' | 'grid'
+    selectedWeekId: null,
+    search: "",
+    category: "",
+    minDiscount: 0,
+    onlyHistLow: false,
+    onlyInStock: false,
+    sortKey: "discountPct",
+    sortDir: "desc",
+  };
+
+  const els = {
+    countdownTimer: document.getElementById("countdown-timer"),
+    lastUpdated: document.getElementById("last-updated"),
+    exportCsvBtn: document.getElementById("export-csv-btn"),
+    kpiWeekGames: document.getElementById("kpi-week-games"),
+    kpiWeekId: document.getElementById("kpi-week-id"),
+    kpiMaxDiscount: document.getElementById("kpi-max-discount"),
+    kpiMaxGame: document.getElementById("kpi-max-game"),
+    kpiAvgDiscount: document.getElementById("kpi-avg-discount"),
+    kpiTotalGames: document.getElementById("kpi-total-games"),
+    kpiTotalWeeks: document.getElementById("kpi-total-weeks"),
+    tabs: document.querySelectorAll(".tab"),
+    panels: document.querySelectorAll(".tab-panel"),
+    filtersToolbar: document.getElementById("filters-toolbar"),
+    weekSelectWrap: document.getElementById("week-select-wrap"),
+    weekSelect: document.getElementById("week-select"),
+    categorySelect: document.getElementById("category-select"),
+    minDiscountSelect: document.getElementById("min-discount-select"),
+    searchInput: document.getElementById("search-input"),
+    viewToggle: document.getElementById("view-toggle"),
+    viewBtns: document.querySelectorAll(".view-btn"),
+    chips: document.querySelectorAll(".chip"),
+    weeklyCount: document.getElementById("weekly-count"),
+    weeklyTableWrap: document.getElementById("weekly-table-wrap"),
+    weeklyTbody: document.getElementById("weekly-tbody"),
+    weeklyCardsGrid: document.getElementById("weekly-cards-grid"),
+    weeklyHeaders: document.querySelectorAll("#weekly-table th.sortable"),
+    matrixCount: document.getElementById("matrix-count"),
+    matrixThead: document.getElementById("matrix-thead"),
+    matrixTbody: document.getElementById("matrix-tbody"),
+    archiveGrid: document.getElementById("archive-grid"),
+    modal: document.getElementById("game-modal"),
+    modalClose: document.getElementById("modal-close"),
+    modalImg: document.getElementById("modal-img"),
+    modalBadges: document.getElementById("modal-badges"),
+    modalTitle: document.getElementById("modal-title"),
+    modalBrand: document.getElementById("modal-brand"),
+    modalLink: document.getElementById("modal-link"),
+    modalBestPct: document.getElementById("modal-best-pct"),
+    modalLowestPrice: document.getElementById("modal-lowest-price"),
+    modalAppearances: document.getElementById("modal-appearances"),
+    modalLastSeen: document.getElementById("modal-last-seen"),
+    modalChart: document.getElementById("modal-chart"),
+    modalHistoryTbody: document.getElementById("modal-history-tbody"),
+  };
+
+  function formatEur(val) {
+    if (val === null || val === undefined || Number.isNaN(val)) return "--";
+    return Number(val).toFixed(2).replace(".", ",") + "€";
+  }
+
+  function discountClass(pct) {
+    if (pct >= 50) return "disc-high";
+    if (pct >= 30) return "disc-mid";
+    if (pct >= 15) return "disc-low";
+    return "disc-min";
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function loadDatabase() {
+    if (location.protocol !== "file:") {
+      try {
+        const res = await fetch("data/flash_sales.json?t=" + Date.now());
+        if (res.ok) return await res.json();
+      } catch (e) {
+        console.warn("Fetch flash_sales.json failed, falling back to db.js", e);
+      }
+    }
+    if (window.PHILIBERT_DB) return window.PHILIBERT_DB;
+    throw new Error("No se pudo cargar la base de datos. Abre abrir.bat o ejecuta php scripts/scrape.php.");
+  }
+
+  function startCountdown(countdownEnd) {
+    if (!countdownEnd) {
+      els.countdownTimer.textContent = "Martes 12:00 CET";
+      return;
+    }
+    const target = new Date(countdownEnd.replace(" ", "T") + "+01:00").getTime();
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        els.countdownTimer.textContent = "¡Nueva rotación!";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      els.countdownTimer.textContent = `${d}d ${h}h ${m}m`;
+    }
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  function initSelectors() {
+    const weeks = state.db.weeks || [];
+    state.selectedWeekId = state.db.currentWeekId || (weeks[0] && weeks[0].weekId) || "";
+
+    els.weekSelect.innerHTML = weeks
+      .map((w) => `<option value="${escapeHtml(w.weekId)}">${escapeHtml(w.weekId)} (${w.totalGames} juegos)</option>`)
+      .join("");
+    els.weekSelect.value = state.selectedWeekId;
+
+    const cats = new Set();
+    Object.values(state.db.games || {}).forEach((g) => {
+      if (g.category) cats.add(g.category);
+    });
+    const sortedCats = Array.from(cats).sort();
+    els.categorySelect.innerHTML =
+      '<option value="">Todas</option>' +
+      sortedCats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+  }
+
+  function updateKPIs() {
+    const weeks = state.db.weeks || [];
+    const games = Object.values(state.db.games || {});
+    const currentWeek = weeks.find((w) => w.weekId === state.selectedWeekId) || weeks[0];
+
+    if (state.db.lastUpdated) {
+      const d = new Date(state.db.lastUpdated);
+      els.lastUpdated.textContent = d.toLocaleString("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    if (currentWeek) {
+      els.kpiWeekGames.textContent = currentWeek.totalGames;
+      els.kpiWeekId.textContent = `Martes ${currentWeek.weekId}`;
+      els.kpiMaxDiscount.textContent = `-${currentWeek.maxDiscountPct}%`;
+      els.kpiAvgDiscount.textContent = `-${currentWeek.avgDiscountPct}%`;
+
+      let topGame = null;
+      let topPct = -1;
+      for (const g of games) {
+        const rec = (g.history || []).find((h) => h.weekId === currentWeek.weekId);
+        if (rec && rec.discountPct > topPct) {
+          topPct = rec.discountPct;
+          topGame = g.name;
+        }
+      }
+      els.kpiMaxGame.textContent = topGame || "--";
+      startCountdown(currentWeek.countdownEnd);
+    }
+
+    els.kpiTotalGames.textContent = games.length;
+    els.kpiTotalWeeks.textContent = `${weeks.length} ${weeks.length === 1 ? "semana registrada" : "semanas registradas"}`;
+  }
+
+  function getWeeklyRows() {
+    const weekId = state.selectedWeekId;
+    const q = state.search.trim().toLowerCase();
+    const rows = [];
+
+    for (const g of Object.values(state.db.games || {})) {
+      const rec = (g.history || []).find((h) => h.weekId === weekId);
+      if (!rec) continue;
+
+      if (state.category && g.category !== state.category) continue;
+      if (rec.discountPct < state.minDiscount) continue;
+      if (state.onlyInStock && !rec.inStock) continue;
+      const isHistLow = rec.discountPct >= g.bestDiscountPct && rec.discountPct > 0;
+      if (state.onlyHistLow && !isHistLow) continue;
+
+      if (q) {
+        const hay = `${g.name} ${g.brand} ${g.id}`.toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
+
+      rows.push({
+        id: g.id,
+        name: g.name,
+        brand: g.brand || "—",
+        category: g.category || "",
+        image: g.image,
+        url: g.url,
+        price: rec.price,
+        originalPrice: rec.originalPrice,
+        discountPct: rec.discountPct,
+        inStock: rec.inStock,
+        bestDiscountPct: g.bestDiscountPct,
+        appearances: (g.history || []).length,
+        isHistLow,
+        isNew: g.firstSeenWeek === weekId,
+      });
+    }
+
+    const dir = state.sortDir === "asc" ? 1 : -1;
+    rows.sort((a, b) => {
+      const va = a[state.sortKey];
+      const vb = b[state.sortKey];
+      if (typeof va === "string") {
+        return va.localeCompare(vb, "es") * dir;
+      }
+      return ((va ?? 0) - (vb ?? 0)) * dir;
+    });
+
+    return rows;
+  }
+
+  function renderWeekly() {
+    const rows = getWeeklyRows();
+    els.weeklyCount.textContent = `Mostrando ${rows.length} juegos (semana ${state.selectedWeekId})`;
+
+    if (state.viewMode === "grid") {
+      els.weeklyTableWrap.hidden = true;
+      els.weeklyCardsGrid.hidden = false;
+
+      if (rows.length === 0) {
+        els.weeklyCardsGrid.innerHTML =
+          '<div class="kpi-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted)">No hay juegos que coincidan con los filtros.</div>';
+        return;
+      }
+
+      els.weeklyCardsGrid.innerHTML = rows
+        .map(
+          (r) => `
+          <article class="deal-card" data-pid="${escapeHtml(r.id)}">
+            <div class="deal-card-media">
+              <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.name)}" loading="lazy" />
+              <span class="disc-badge deal-card-disc ${discountClass(r.discountPct)}">-${r.discountPct}%</span>
+            </div>
+            <div class="deal-card-body">
+              <div class="deal-card-title">${escapeHtml(r.name)}</div>
+              <div class="deal-card-brand">${escapeHtml(r.brand)}</div>
+              <div class="deal-card-footer">
+                <div>
+                  <span class="price-old">${formatEur(r.originalPrice)}</span>
+                  <span class="price-now" style="margin-left:6px">${formatEur(r.price)}</span>
+                </div>
+                <a class="ext-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+                  Philibert ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+      return;
+    }
+
+    els.weeklyTableWrap.hidden = false;
+    els.weeklyCardsGrid.hidden = true;
+
+    if (rows.length === 0) {
+      els.weeklyTbody.innerHTML =
+        '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:28px;">No hay juegos que coincidan con los filtros.</td></tr>';
+      return;
+    }
+
+    els.weeklyTbody.innerHTML = rows
+      .map((r) => {
+        const tags = [];
+        if (r.isNew) tags.push('<span class="tag tag-new">Nuevo</span>');
+        if (r.isHistLow && r.appearances > 1) tags.push('<span class="tag tag-low">Mínimo hist.</span>');
+        if (!r.inStock) tags.push('<span class="tag tag-oos">Agotado</span>');
+
+        return `
+          <tr data-pid="${escapeHtml(r.id)}">
+            <td class="col-img">
+              <img class="thumb" src="${escapeHtml(r.image)}" alt="" loading="lazy" />
+            </td>
+            <td>
+              <div class="game-title-cell">
+                <span class="game-name">${escapeHtml(r.name)}</span>
+                ${tags.length ? `<div class="game-tags">${tags.join("")}</div>` : ""}
+              </div>
+            </td>
+            <td>${escapeHtml(r.brand)}</td>
+            <td class="num"><span class="price-old">${formatEur(r.originalPrice)}</span></td>
+            <td class="num"><span class="price-now">${formatEur(r.price)}</span></td>
+            <td class="num"><span class="disc-badge ${discountClass(r.discountPct)}">-${r.discountPct}%</span></td>
+            <td class="num"><span class="disc-badge ${discountClass(r.bestDiscountPct)}">-${r.bestDiscountPct}%</span></td>
+            <td class="num">${r.appearances}</td>
+            <td class="col-link">
+              <a class="ext-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+                Philibert ↗
+              </a>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderMatrix() {
+    const weeks = (state.db.weeks || []).slice().sort((a, b) => a.weekId.localeCompare(b.weekId));
+    const q = state.search.trim().toLowerCase();
+
+    const games = Object.values(state.db.games || {}).filter((g) => {
+      if (state.category && g.category !== state.category) return false;
+      if (g.bestDiscountPct < state.minDiscount) return false;
+      if (q) {
+        const hay = `${g.name} ${g.brand} ${g.id}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    games.sort((a, b) => b.bestDiscountPct - a.bestDiscountPct || a.name.localeCompare(b.name, "es"));
+
+    els.matrixCount.textContent = `Mostrando ${games.length} juegos × ${weeks.length} semanas`;
+
+    els.matrixThead.innerHTML = `
+      <tr>
+        <th>Juego</th>
+        <th class="num">Mejor %</th>
+        <th class="num">Apariciones</th>
+        ${weeks.map((w) => `<th class="matrix-cell">${escapeHtml(w.weekId)}</th>`).join("")}
+      </tr>
+    `;
+
+    if (games.length === 0) {
+      els.matrixTbody.innerHTML =
+        `<tr><td colspan="${3 + weeks.length}" style="text-align:center;color:var(--text-muted);padding:28px;">No hay datos para mostrar.</td></tr>`;
+      return;
+    }
+
+    els.matrixTbody.innerHTML = games
+      .map((g) => {
+        const byWeek = new Map((g.history || []).map((h) => [h.weekId, h]));
+        const cells = weeks
+          .map((w) => {
+            const h = byWeek.get(w.weekId);
+            if (!h) return '<td class="matrix-cell"><span class="disc-none">—</span></td>';
+            return `<td class="matrix-cell" title="${formatEur(h.price)} (antes ${formatEur(h.originalPrice)})">
+              <span class="disc-badge ${discountClass(h.discountPct)}">-${h.discountPct}%</span>
+            </td>`;
+          })
+          .join("");
+
+        return `
+          <tr data-pid="${escapeHtml(g.id)}">
+            <td>
+              <div class="game-title-cell">
+                <span class="game-name">${escapeHtml(g.name)}</span>
+                <span style="font-size:11px;color:var(--text-muted)">${escapeHtml(g.brand || "")}</span>
+              </div>
+            </td>
+            <td class="num"><span class="disc-badge ${discountClass(g.bestDiscountPct)}">-${g.bestDiscountPct}%</span></td>
+            <td class="num">${(g.history || []).length}</td>
+            ${cells}
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderArchive() {
+    const weeks = state.db.weeks || [];
+    els.archiveGrid.innerHTML = weeks
+      .map((w) => `
+        <article class="archive-card" data-week="${escapeHtml(w.weekId)}">
+          <div class="archive-head">
+            <span class="archive-date">Martes ${escapeHtml(w.weekId)}</span>
+            <span class="disc-badge ${discountClass(w.maxDiscountPct)}">Hasta -${w.maxDiscountPct}%</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
+            Fin de rotación: ${escapeHtml(w.countdownEnd || "—")}
+          </div>
+          <div class="archive-stats">
+            <div>
+              <span style="color:var(--text-muted)">Juegos</span>
+              <span class="archive-stat-val">${w.totalGames}</span>
+            </div>
+            <div>
+              <span style="color:var(--text-muted)">Promedio</span>
+              <span class="archive-stat-val text-cyan">-${w.avgDiscountPct}%</span>
+            </div>
+            <div>
+              <span style="color:var(--text-muted)">Máximo</span>
+              <span class="archive-stat-val text-steam-green">-${w.maxDiscountPct}%</span>
+            </div>
+          </div>
+        </article>
+      `)
+      .join("");
+  }
+
+  function renderChart(history) {
+    if (!history || history.length === 0) {
+      els.modalChart.innerHTML = "<p style='color:var(--text-muted)'>Sin historial suficiente.</p>";
+      return;
+    }
+
+    const width = Math.max(520, history.length * 76);
+    const height = 180;
+    const padL = 42;
+    const padR = 24;
+    const padT = 20;
+    const padB = 34;
+    const innerW = width - padL - padR;
+    const innerH = height - padT - padB;
+    const maxPct = Math.max(60, ...history.map((h) => h.discountPct));
+
+    const pts = history.map((h, i) => {
+      const x = history.length === 1 ? padL + innerW / 2 : padL + (i / (history.length - 1)) * innerW;
+      const y = padT + innerH - (h.discountPct / maxPct) * innerH;
+      return { x, y, h };
+    });
+
+    const polyline = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    const gridLines = [0, 25, 50, maxPct]
+      .filter((v, idx, arr) => arr.indexOf(v) === idx)
+      .map((val) => {
+        const y = padT + innerH - (val / maxPct) * innerH;
+        return `
+          <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="#2c3748" stroke-dasharray="3,3" />
+          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#8f9fb5" font-size="11">-${val}%</text>
+        `;
+      })
+      .join("");
+
+    const dots = pts
+      .map(
+        (p) => `
+        <g>
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#beee11" stroke="#12161c" stroke-width="2">
+            <title>${p.h.weekId}: -${p.h.discountPct}% (${formatEur(p.h.price)})</title>
+          </circle>
+          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#beee11" font-size="11" font-weight="700">-${p.h.discountPct}%</text>
+          <text x="${p.x}" y="${height - 10}" text-anchor="middle" fill="#8f9fb5" font-size="10">${escapeHtml(p.h.weekId.slice(5))}</text>
+        </g>
+      `
+      )
+      .join("");
+
+    els.modalChart.innerHTML = `
+      <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+        ${gridLines}
+        ${pts.length > 1 ? `<polyline fill="none" stroke="#beee11" stroke-width="2.5" points="${polyline}" />` : ""}
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function openGameModal(pid) {
+    const g = (state.db.games || {})[pid];
+    if (!g) return;
+
+    const history = (g.history || []).slice().sort((a, b) => a.weekId.localeCompare(b.weekId));
+
+    els.modalImg.src = g.image || "";
+    els.modalTitle.textContent = g.name;
+    els.modalBrand.textContent = [g.brand, g.category].filter(Boolean).join(" • ");
+    els.modalLink.href = g.url || "#";
+    els.modalBestPct.textContent = `-${g.bestDiscountPct}%`;
+    els.modalLowestPrice.textContent = formatEur(g.lowestPrice);
+    els.modalAppearances.textContent = history.length;
+    els.modalLastSeen.textContent = g.lastSeenWeek || "--";
+
+    els.modalBadges.innerHTML = (g.subcategories || [])
+      .slice(0, 3)
+      .map((s) => `<span class="tag tag-new">${escapeHtml(s)}</span>`)
+      .join("");
+
+    renderChart(history);
+
+    els.modalHistoryTbody.innerHTML = history
+      .slice()
+      .reverse()
+      .map(
+        (h) => `
+        <tr>
+          <td style="font-family:var(--mono)">${escapeHtml(h.weekId)}</td>
+          <td class="num"><span class="price-old">${formatEur(h.originalPrice)}</span></td>
+          <td class="num"><span class="price-now">${formatEur(h.price)}</span></td>
+          <td class="num">-${formatEur(h.discountEur)}</td>
+          <td class="num"><span class="disc-badge ${discountClass(h.discountPct)}">-${h.discountPct}%</span></td>
+          <td>${h.inStock ? '<span class="tag tag-low">En stock</span>' : '<span class="tag tag-oos">Agotado</span>'}</td>
+        </tr>
+      `
+      )
+      .join("");
+
+    els.modal.hidden = false;
+  }
+
+  function exportCsv() {
+    const rows = [["game_id", "name", "brand", "category", "week_id", "original_eur", "price_eur", "discount_pct", "in_stock", "url"]];
+    for (const g of Object.values(state.db.games || {})) {
+      for (const h of g.history || []) {
+        rows.push([
+          g.id,
+          `"${String(g.name).replace(/"/g, '""')}"`,
+          `"${String(g.brand || "").replace(/"/g, '""')}"`,
+          `"${String(g.category || "").replace(/"/g, '""')}"`,
+          h.weekId,
+          h.originalPrice ?? "",
+          h.price ?? "",
+          h.discountPct ?? 0,
+          h.inStock ? "yes" : "no",
+          g.url || "",
+        ]);
+      }
+    }
+    const csv = rows.map((r) => r.join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `philibert-flash-sales-${state.db.currentWeekId || "export"}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function renderActiveView() {
+    els.filtersToolbar.style.display = state.activeTab === "archive" ? "none" : "flex";
+    els.weekSelectWrap.style.display = state.activeTab === "weekly" ? "flex" : "none";
+    els.viewToggle.style.display = state.activeTab === "weekly" ? "inline-flex" : "none";
+
+    if (state.activeTab === "weekly") renderWeekly();
+    if (state.activeTab === "matrix") renderMatrix();
+    if (state.activeTab === "archive") renderArchive();
+  }
+
+  function bindEvents() {
+    els.tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.activeTab = tab.dataset.tab;
+        els.tabs.forEach((t) => t.classList.toggle("active", t === tab));
+        els.panels.forEach((p) => p.classList.toggle("active", p.id === `panel-${state.activeTab}`));
+        renderActiveView();
+      });
+    });
+
+    els.viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.viewMode = btn.dataset.view;
+        els.viewBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        renderActiveView();
+      });
+    });
+
+    els.chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        els.chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const mode = chip.dataset.chip;
+        state.minDiscount = 0;
+        state.onlyHistLow = false;
+        state.onlyInStock = false;
+        if (mode === "top50") state.minDiscount = 50;
+        if (mode === "top30") state.minDiscount = 30;
+        if (mode === "histlow") state.onlyHistLow = true;
+        if (mode === "instock") state.onlyInStock = true;
+        els.minDiscountSelect.value = String(state.minDiscount);
+        renderActiveView();
+      });
+    });
+
+    els.weekSelect.addEventListener("change", (e) => {
+      state.selectedWeekId = e.target.value;
+      updateKPIs();
+      renderActiveView();
+    });
+
+    els.categorySelect.addEventListener("change", (e) => {
+      state.category = e.target.value;
+      renderActiveView();
+    });
+
+    els.minDiscountSelect.addEventListener("change", (e) => {
+      state.minDiscount = Number(e.target.value);
+      renderActiveView();
+    });
+
+    els.searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderActiveView();
+    });
+
+    els.weeklyHeaders.forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === "name" || key === "brand" ? "asc" : "desc";
+        }
+        els.weeklyHeaders.forEach((h) => {
+          h.classList.remove("active-sort", "asc", "desc");
+          h.querySelector(".sort-ind").textContent = "";
+        });
+        th.classList.add("active-sort", state.sortDir);
+        th.querySelector(".sort-ind").textContent = state.sortDir === "asc" ? "▲" : "▼";
+        renderWeekly();
+      });
+    });
+
+    els.weeklyTbody.addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-pid]");
+      if (tr) openGameModal(tr.dataset.pid);
+    });
+
+    els.weeklyCardsGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".deal-card[data-pid]");
+      if (card) openGameModal(card.dataset.pid);
+    });
+
+    els.matrixTbody.addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-pid]");
+      if (tr) openGameModal(tr.dataset.pid);
+    });
+
+    els.archiveGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".archive-card[data-week]");
+      if (!card) return;
+      state.selectedWeekId = card.dataset.week;
+      els.weekSelect.value = state.selectedWeekId;
+      state.activeTab = "weekly";
+      els.tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === "weekly"));
+      els.panels.forEach((p) => p.classList.toggle("active", p.id === "panel-weekly"));
+      updateKPIs();
+      renderActiveView();
+    });
+
+    els.modalClose.addEventListener("click", () => (els.modal.hidden = true));
+    els.modal.addEventListener("click", (e) => {
+      if (e.target === els.modal) els.modal.hidden = true;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.modal.hidden) els.modal.hidden = true;
+    });
+
+    els.exportCsvBtn.addEventListener("click", exportCsv);
+  }
+
+  async function init() {
+    try {
+      state.db = await loadDatabase();
+      initSelectors();
+      updateKPIs();
+      bindEvents();
+      renderActiveView();
+    } catch (err) {
+      document.querySelector(".main-content").innerHTML = `
+        <div class="kpi-card" style="border-color:var(--red)">
+          <h3>Error al cargar los datos</h3>
+          <p>${escapeHtml(err.message)}</p>
+        </div>
+      `;
+    }
+  }
+
+  init();
+})();

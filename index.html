@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhilibertDB — Flash Sales Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>PhilibertDB <span class="badge-beta">Flash Sales</span></h1>
+          <p class="subtitle">Tracker histórico semanal estilo SteamDB · Rotación todos los martes</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="meta-pill" id="countdown-pill" title="Próxima rotación de Flash Sales">
+          <span class="meta-label">Próximo martes</span>
+          <span class="meta-value text-cyan" id="countdown-timer">--d --h --m</span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">Actualizado</span>
+          <span class="meta-value" id="last-updated">--</span>
+        </div>
+        <button class="btn btn-secondary" id="export-csv-btn" title="Exportar historial a CSV">
+          Exportar CSV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Resumen">
+      <div class="kpi-card">
+        <span class="kpi-label">Juegos en la semana</span>
+        <span class="kpi-value" id="kpi-week-games">--</span>
+        <span class="kpi-sub" id="kpi-week-id">Semana --</span>
+      </div>
+      <div class="kpi-card kpi-highlight">
+        <span class="kpi-label">Mayor descuento actual</span>
+        <span class="kpi-value text-steam-green" id="kpi-max-discount">--%</span>
+        <span class="kpi-sub" id="kpi-max-game">--</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Descuento promedio</span>
+        <span class="kpi-value text-cyan" id="kpi-avg-discount">--%</span>
+        <span class="kpi-sub">Sobre ofertas activas</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Base de datos histórica</span>
+        <span class="kpi-value" id="kpi-total-games">--</span>
+        <span class="kpi-sub" id="kpi-total-weeks">-- semanas registradas</span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="weekly" role="tab" aria-selected="true">
+        Ofertas de la Semana
+      </button>
+      <button class="tab" data-tab="matrix" role="tab" aria-selected="false">
+        Matriz Histórica (% por Martes)
+      </button>
+      <button class="tab" data-tab="archive" role="tab" aria-selected="false">
+        Archivo de Semanas
+      </button>
+    </nav>
+
+    <!-- Filters Toolbar -->
+    <section class="toolbar" id="filters-toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <input type="search" id="search-input" placeholder="Buscar juego, editorial o ID..." autocomplete="off" />
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-item" id="week-select-wrap">
+            <span>Semana:</span>
+            <select id="week-select"></select>
+          </label>
+
+          <label class="filter-item">
+            <span>Categoría:</span>
+            <select id="category-select">
+              <option value="">Todas</option>
+            </select>
+          </label>
+
+          <label class="filter-item">
+            <span>Descuento:</span>
+            <select id="min-discount-select">
+              <option value="0">Todos</option>
+              <option value="15">≥ 15%</option>
+              <option value="25">≥ 25%</option>
+              <option value="40">≥ 40%</option>
+              <option value="50">≥ 50%</option>
+              <option value="70">≥ 70%</option>
+            </select>
+          </label>
+
+          <div class="view-toggle" id="view-toggle" title="Cambiar vista">
+            <button class="view-btn active" data-view="table" type="button">Tabla</button>
+            <button class="view-btn" data-view="grid" type="button">Tarjetas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-chips">
+        <button class="chip active" data-chip="all" type="button">Todos</button>
+        <button class="chip" data-chip="top50" type="button">🔥 50% o más</button>
+        <button class="chip" data-chip="top30" type="button">⭐ 30% o más</button>
+        <button class="chip" data-chip="histlow" type="button">💎 Mínimo histórico</button>
+        <button class="chip" data-chip="instock" type="button">✅ Solo en stock</button>
+      </div>
+    </section>
+
+    <!-- Tab 1: Weekly Offers -->
+    <section class="tab-panel active" id="panel-weekly">
+      <div class="table-info-bar">
+        <span id="weekly-count">Mostrando 0 juegos</span>
+        <span class="hint">Haz clic en cualquier juego para ver su historial y gráfico de descuentos</span>
+      </div>
+
+      <!-- Table View -->
+      <div class="table-wrap" id="weekly-table-wrap">
+        <table class="db-table" id="weekly-table">
+          <thead>
+            <tr>
+              <th class="col-img">Juego</th>
+              <th class="sortable" data-sort="name"><span class="sort-ind"></span></th>
+              <th class="sortable" data-sort="brand">Editorial <span class="sort-ind"></span></th>
+              <th class="sortable num" data-sort="originalPrice">Original <span class="sort-ind"></span></th>
+              <th class="sortable num" data-sort="price">Precio <span class="sort-ind"></span></th>
+              <th class="sortable num active-sort desc" data-sort="discountPct">Descuento <span class="sort-ind">▼</span></th>
+              <th class="sortable num" data-sort="bestDiscountPct">Mejor Hist. <span class="sort-ind"></span></th>
+              <th class="sortable num" data-sort="appearances">Semanas <span class="sort-ind"></span></th>
+              <th class="col-link">Tienda</th>
+            </tr>
+          </thead>
+          <tbody id="weekly-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Grid / Cards View -->
+      <div class="cards-grid" id="weekly-cards-grid" hidden></div>
+    </section>
+
+    <!-- Tab 2: Weekly Matrix (Games x Tuesdays) -->
+    <section class="tab-panel" id="panel-matrix">
+      <div class="table-info-bar">
+        <span id="matrix-count">Mostrando 0 juegos</span>
+        <span class="hint">Cada columna representa un martes. Haz clic en un juego para ver su detalle.</span>
+      </div>
+      <div class="table-wrap matrix-wrap">
+        <table class="db-table matrix-table" id="matrix-table">
+          <thead id="matrix-thead"></thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Weekly Archive -->
+    <section class="tab-panel" id="panel-archive">
+      <div class="archive-grid" id="archive-grid"></div>
+    </section>
+  </main>
+
+  <!-- Game Detail Modal -->
+  <div class="modal-backdrop" id="game-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
+      <div class="modal-header">
+        <img id="modal-img" src="" alt="" />
+        <div class="modal-title-wrap">
+          <div class="modal-badges" id="modal-badges"></div>
+          <h2 id="modal-title">Juego</h2>
+          <p class="modal-brand" id="modal-brand"></p>
+          <a class="btn btn-primary btn-sm" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">
+            Ver en Philibert ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="modal-stats">
+        <div class="stat-box">
+          <span class="stat-label">Mayor % histórico</span>
+          <span class="stat-val text-steam-green" id="modal-best-pct">--%</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Precio más bajo</span>
+          <span class="stat-val text-cyan" id="modal-lowest-price">--€</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Veces en Flash Sale</span>
+          <span class="stat-val" id="modal-appearances">--</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Última semana</span>
+          <span class="stat-val" id="modal-last-seen">--</span>
+        </div>
+      </div>
+
+      <div class="modal-chart-section">
+        <h3>Evolución del % de descuento por semana</h3>
+        <div class="chart-container" id="modal-chart"></div>
+      </div>
+
+      <div class="modal-history-section">
+        <h3>Registro semanal</h3>
+        <div class="table-wrap">
+          <table class="db-table compact">
+            <thead>
+              <tr>
+                <th>Semana (Martes)</th>
+                <th class="num">Original</th>
+                <th class="num">Oferta</th>
+                <th class="num">Ahorro</th>
+                <th class="num">Descuento</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="modal-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
