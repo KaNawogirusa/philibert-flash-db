@@ -44,15 +44,16 @@ jobs:
             git push
           fi
 
+      - name: Prepare site artifact
+        run: |
+          mkdir -p _site/data
+          cp index.html styles.css app.js _site/
+          cp data/flash_sales.json data/db.js _site/data/
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            styles.css
-            app.js
-            data/flash_sales.json
-            data/db.js
+          path: _site
 
   deploy:
     needs: scrape
