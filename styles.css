@@ -629,6 +629,62 @@ body {
   color: var(--red);
 }
 
+/* Sync Modal */
+.modal-sm { max-width: 560px; }
+
+.sync-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.sync-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sync-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sync-field input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  outline: none;
+}
+.sync-field input:focus { border-color: var(--accent); }
+
+.sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sync-status {
+  margin: 10px 0 0;
+  font-size: 12px;
+  min-height: 16px;
+}
+.sync-status.ok { color: var(--steam-green-fg); }
+.sync-status.err { color: var(--red); }
+
+.sync-connected {
+  border-color: rgba(190, 238, 17, 0.45) !important;
+  color: var(--steam-green-fg) !important;
+}
+
 /* Cards / Grid View */
 .cards-grid {
   display: grid;

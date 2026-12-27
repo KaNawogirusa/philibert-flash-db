@@ -3,6 +3,25 @@
 
   const STORAGE_WISH = "philibertdb_wishlist";
   const STORAGE_EXCL = "philibertdb_excluded";
+  const STORAGE_SYNC = "philibertdb_sync_cfg";
+  const GIST_FILENAME = "philibertdb-lists.json";
+
+  function loadSyncCfg() {
+    try {
+      const raw = localStorage.getItem(STORAGE_SYNC);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && parsed.token && parsed.gistId ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveSyncCfg(cfg) {
+    try {
+      if (cfg) localStorage.setItem(STORAGE_SYNC, JSON.stringify(cfg));
+      else localStorage.removeItem(STORAGE_SYNC);
+    } catch (e) {}
+  }
 
   function loadIdSet(key) {
     try {
@@ -35,6 +54,7 @@
     showExcluded: false,
     wishlist: loadIdSet(STORAGE_WISH),
     excluded: loadIdSet(STORAGE_EXCL),
+    syncCfg: loadSyncCfg(),
     modalPid: null,
     sortKey: "discountPct",
     sortDir: "desc",
@@ -43,6 +63,20 @@
   const els = {
     countdownTimer: document.getElementById("countdown-timer"),
     lastUpdated: document.getElementById("last-updated"),
+    syncOpenBtn: document.getElementById("sync-open-btn"),
+    syncBtnLabel: document.getElementById("sync-btn-label"),
+    syncModal: document.getElementById("sync-modal"),
+    syncModalClose: document.getElementById("sync-modal-close"),
+    syncTokenInput: document.getElementById("sync-token-input"),
+    syncGistInput: document.getElementById("sync-gist-input"),
+    syncConnectBtn: document.getElementById("sync-connect-btn"),
+    syncNowBtn: document.getElementById("sync-now-btn"),
+    syncCopyDeviceLinkBtn: document.getElementById("sync-copy-device-link-btn"),
+    syncDisconnectBtn: document.getElementById("sync-disconnect-btn"),
+    syncStatusMsg: document.getElementById("sync-status-msg"),
+    syncCopySnapshotBtn: document.getElementById("sync-copy-snapshot-btn"),
+    syncExportJsonBtn: document.getElementById("sync-export-json-btn"),
+    syncImportFile: document.getElementById("sync-import-file"),
     exportCsvBtn: document.getElementById("export-csv-btn"),
     kpiWeekGames: document.getElementById("kpi-week-games"),
     kpiWeekId: document.getElementById("kpi-week-id"),
@@ -156,6 +190,7 @@
     updatePrefCounters();
     if (state.modalPid === pid) syncModalPrefButtons(pid);
     renderActiveView();
+    pushCloudLists();
   }
 
   function toggleExcluded(pid) {
@@ -171,6 +206,162 @@
     updatePrefCounters();
     if (state.modalPid === pid) syncModalPrefButtons(pid);
     renderActiveView();
+    pushCloudLists();
+  }
+
+  // --- Optional Cloud & Link Sync ---
+  function updateSyncUI() {
+    const connected = Boolean(state.syncCfg);
+    els.syncOpenBtn.classList.toggle("sync-connected", connected);
+    els.syncBtnLabel.textContent = connected ? "☁️ Sincronizado" : "☁️ Sincronizar";
+    els.syncNowBtn.hidden = !connected;
+    els.syncCopyDeviceLinkBtn.hidden = !connected;
+    els.syncDisconnectBtn.hidden = !connected;
+    if (connected) {
+      els.syncTokenInput.value = state.syncCfg.token;
+      els.syncGistInput.value = state.syncCfg.gistId;
+    }
+  }
+
+  function setSyncStatus(msg, isErr) {
+    els.syncStatusMsg.textContent = msg;
+    els.syncStatusMsg.className = "sync-status " + (isErr ? "err" : "ok");
+  }
+
+  async function pushCloudLists() {
+    if (!state.syncCfg) return;
+    const payload = {
+      files: {
+        [GIST_FILENAME]: {
+          content: JSON.stringify(
+            {
+              wishlist: Array.from(state.wishlist),
+              excluded: Array.from(state.excluded),
+              updatedAt: new Date().toISOString(),
+            },
+            null,
+            2
+          ),
+        },
+      },
+    };
+    try {
+      await fetch(`https://api.github.com/gists/${encodeURIComponent(state.syncCfg.gistId)}`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${state.syncCfg.token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch (e) {
+      console.warn("Cloud sync push failed:", e);
+    }
+  }
+
+  async function pullCloudLists(mergeLocal) {
+    if (!state.syncCfg) return false;
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(state.syncCfg.gistId)}?t=${Date.now()}`, {
+      headers: {
+        Authorization: `Bearer ${state.syncCfg.token}`,
+        Accept: "application/vnd.github+json",
+      },
+    });
+    if (!res.ok) throw new Error(`Error GitHub (${res.status}). Verifica el token o el código de perfil.`);
+    const gist = await res.json();
+    const file = gist.files && gist.files[GIST_FILENAME];
+    if (file && file.content) {
+      const data = JSON.parse(file.content);
+      const remoteWish = Array.isArray(data.wishlist) ? data.wishlist.map(String) : [];
+      const remoteExcl = Array.isArray(data.excluded) ? data.excluded.map(String) : [];
+      if (mergeLocal) {
+        remoteWish.forEach((id) => state.wishlist.add(id));
+        remoteExcl.forEach((id) => {
+          if (!state.wishlist.has(id)) state.excluded.add(id);
+        });
+      } else {
+        state.wishlist = new Set(remoteWish);
+        state.excluded = new Set(remoteExcl);
+      }
+      saveIdSet(STORAGE_WISH, state.wishlist);
+      saveIdSet(STORAGE_EXCL, state.excluded);
+      updatePrefCounters();
+      renderActiveView();
+    }
+    return true;
+  }
+
+  async function connectCloudSync() {
+    const token = els.syncTokenInput.value.trim();
+    let gistId = els.syncGistInput.value.trim();
+    if (!token) {
+      setSyncStatus("Pega tu token de GitHub con permiso 'gist'.", true);
+      return;
+    }
+    setSyncStatus("Conectando...", false);
+    try {
+      if (!gistId) {
+        const res = await fetch("https://api.github.com/gists", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            description: "PhilibertDB - Deseados y Excluidos",
+            public: false,
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify({
+                  wishlist: Array.from(state.wishlist),
+                  excluded: Array.from(state.excluded),
+                  updatedAt: new Date().toISOString(),
+                }),
+              },
+            },
+          }),
+        });
+        if (!res.ok) throw new Error(`No se pudo crear el perfil (HTTP ${res.status}). Revisa el token.`);
+        const created = await res.json();
+        gistId = created.id;
+      }
+
+      state.syncCfg = { token, gistId };
+      saveSyncCfg(state.syncCfg);
+      await pullCloudLists(true);
+      await pushCloudLists();
+      updateSyncUI();
+      setSyncStatus(`¡Listo! Perfil conectado (${gistId.slice(0, 8)}...).`, false);
+    } catch (err) {
+      setSyncStatus(err.message, true);
+    }
+  }
+
+  function handleUrlSyncHash() {
+    const hash = location.hash || "";
+    if (hash.startsWith("#link=")) {
+      try {
+        const raw = atob(decodeURIComponent(hash.slice(6)));
+        const cfg = JSON.parse(raw);
+        if (cfg.token && cfg.gistId) {
+          state.syncCfg = { token: cfg.token, gistId: cfg.gistId };
+          saveSyncCfg(state.syncCfg);
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+      } catch (e) {}
+    } else if (hash.startsWith("#lists=")) {
+      try {
+        const raw = atob(decodeURIComponent(hash.slice(7)));
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.w)) data.w.forEach((id) => state.wishlist.add(String(id)));
+        if (Array.isArray(data.e)) data.e.forEach((id) => state.excluded.add(String(id)));
+        saveIdSet(STORAGE_WISH, state.wishlist);
+        saveIdSet(STORAGE_EXCL, state.excluded);
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch (e) {}
+    }
   }
 
   function syncModalPrefButtons(pid) {
@@ -912,6 +1103,80 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !els.modal.hidden) els.modal.hidden = true;
+      if (e.key === "Escape" && !els.syncModal.hidden) els.syncModal.hidden = true;
+    });
+
+    els.syncOpenBtn.addEventListener("click", () => {
+      updateSyncUI();
+      els.syncStatusMsg.textContent = "";
+      els.syncModal.hidden = false;
+    });
+    els.syncModalClose.addEventListener("click", () => (els.syncModal.hidden = true));
+    els.syncModal.addEventListener("click", (e) => {
+      if (e.target === els.syncModal) els.syncModal.hidden = true;
+    });
+
+    els.syncConnectBtn.addEventListener("click", connectCloudSync);
+    els.syncNowBtn.addEventListener("click", async () => {
+      setSyncStatus("Sincronizando...", false);
+      try {
+        await pullCloudLists(true);
+        await pushCloudLists();
+        setSyncStatus("Sincronizado correctamente.", false);
+      } catch (err) {
+        setSyncStatus(err.message, true);
+      }
+    });
+    els.syncCopyDeviceLinkBtn.addEventListener("click", async () => {
+      if (!state.syncCfg) return;
+      const code = encodeURIComponent(btoa(JSON.stringify(state.syncCfg)));
+      const url = `${location.origin}${location.pathname}#link=${code}`;
+      await navigator.clipboard.writeText(url);
+      setSyncStatus("Enlace copiado. Ábrelo en tu celular para vincularlo en 1 toque.", false);
+    });
+    els.syncDisconnectBtn.addEventListener("click", () => {
+      state.syncCfg = null;
+      saveSyncCfg(null);
+      els.syncTokenInput.value = "";
+      els.syncGistInput.value = "";
+      updateSyncUI();
+      setSyncStatus("Desconectado. Seguirá guardándose solo localmente.", false);
+    });
+
+    els.syncCopySnapshotBtn.addEventListener("click", async () => {
+      const data = { w: Array.from(state.wishlist), e: Array.from(state.excluded) };
+      const code = encodeURIComponent(btoa(JSON.stringify(data)));
+      const url = `${location.origin}${location.pathname}#lists=${code}`;
+      await navigator.clipboard.writeText(url);
+      setSyncStatus("Enlace con tus listas copiado al portapapeles.", false);
+    });
+    els.syncExportJsonBtn.addEventListener("click", () => {
+      const data = { wishlist: Array.from(state.wishlist), excluded: Array.from(state.excluded) };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "philibertdb-listas.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    els.syncImportFile.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data.wishlist)) data.wishlist.forEach((id) => state.wishlist.add(String(id)));
+        if (Array.isArray(data.excluded)) data.excluded.forEach((id) => state.excluded.add(String(id)));
+        saveIdSet(STORAGE_WISH, state.wishlist);
+        saveIdSet(STORAGE_EXCL, state.excluded);
+        updatePrefCounters();
+        renderActiveView();
+        pushCloudLists();
+        setSyncStatus("Listas importadas correctamente.", false);
+      } catch (err) {
+        setSyncStatus("Archivo JSON inválido.", true);
+      }
+      e.target.value = "";
     });
 
     els.exportCsvBtn.addEventListener("click", exportCsv);
@@ -919,12 +1184,17 @@
 
   async function init() {
     try {
+      handleUrlSyncHash();
       state.db = await loadDatabase();
       initSelectors();
       updatePrefCounters();
+      updateSyncUI();
       updateKPIs();
       bindEvents();
       renderActiveView();
+      if (state.syncCfg) {
+        pullCloudLists(false).catch(() => {});
+      }
     } catch (err) {
       document.querySelector(".main-content").innerHTML = `
         <div class="kpi-card" style="border-color:var(--red)">

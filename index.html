@@ -33,6 +33,9 @@
           <span class="meta-label">Actualizado</span>
           <span class="meta-value" id="last-updated">--</span>
         </div>
+        <button class="btn btn-secondary" id="sync-open-btn" title="Sincronizar deseados y excluidos entre dispositivos (opcional)">
+          <span id="sync-btn-label">☁️ Sincronizar</span>
+        </button>
         <button class="btn btn-secondary" id="export-csv-btn" title="Exportar historial a CSV">
           Exportar CSV
         </button>
@@ -286,6 +289,57 @@
             </thead>
             <tbody id="modal-history-tbody"></tbody>
           </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync / Profile Modal (Optional) -->
+  <div class="modal-backdrop" id="sync-modal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+      <button class="modal-close" id="sync-modal-close" aria-label="Cerrar">&times;</button>
+      <h2 id="sync-modal-title" style="margin:0 0 6px;font-size:19px;">☁️ Sincronizar listas (Opcional)</h2>
+      <p style="margin:0 0 16px;color:var(--text-muted);font-size:13px;">
+        No es obligatorio tener usuario. Tus <strong>Deseados</strong> y <strong>Excluidos</strong> siempre se guardan en este dispositivo, y si quieres pasarlos entre la compu y el celular puedes usar cualquiera de estas dos opciones:
+      </p>
+
+      <div class="sync-box">
+        <h3 style="margin:0 0 6px;font-size:14px;">1. Sincronización automática (PC ↔ Celular)</h3>
+        <p style="margin:0 0 10px;color:var(--text-muted);font-size:12px;">
+          Usa un Gist privado de tu cuenta de GitHub. Crea un token con solo el permiso <code>gist</code> aquí:
+          <a class="ext-link" href="https://github.com/settings/tokens/new?scopes=gist&description=PhilibertDB+Sync" target="_blank" rel="noopener noreferrer">Crear token en GitHub ↗</a>
+        </p>
+        <div class="sync-fields">
+          <label class="sync-field">
+            <span>Token de GitHub (permiso <code>gist</code>):</span>
+            <input type="password" id="sync-token-input" placeholder="ghp_..." autocomplete="off" />
+          </label>
+          <label class="sync-field">
+            <span>Código de perfil (Gist ID — déjalo vacío para crear uno nuevo):</span>
+            <input type="text" id="sync-gist-input" placeholder="Se genera automáticamente al conectar" autocomplete="off" />
+          </label>
+        </div>
+        <div class="sync-actions">
+          <button class="btn btn-primary btn-sm" id="sync-connect-btn" type="button">Conectar y Sincronizar</button>
+          <button class="btn btn-secondary btn-sm" id="sync-now-btn" type="button" hidden>Sincronizar ahora</button>
+          <button class="btn btn-secondary btn-sm" id="sync-copy-device-link-btn" type="button" hidden>Copiar enlace para el celular</button>
+          <button class="btn btn-secondary btn-sm" id="sync-disconnect-btn" type="button" hidden>Desconectar</button>
+        </div>
+        <p id="sync-status-msg" class="sync-status"></p>
+      </div>
+
+      <div class="sync-box" style="margin-top:14px;">
+        <h3 style="margin:0 0 6px;font-size:14px;">2. Sin cuenta (Enlace rápido o archivo)</h3>
+        <p style="margin:0 0 10px;color:var(--text-muted);font-size:12px;">
+          Copia un enlace con tu lista actual para abrirlo en el celular, o exporta un respaldo.
+        </p>
+        <div class="sync-actions">
+          <button class="btn btn-secondary btn-sm" id="sync-copy-snapshot-btn" type="button">🔗 Copiar enlace con mis listas</button>
+          <button class="btn btn-secondary btn-sm" id="sync-export-json-btn" type="button">⬇ Exportar JSON</button>
+          <label class="btn btn-secondary btn-sm" style="margin:0;">
+            ⬆ Importar JSON
+            <input type="file" id="sync-import-file" accept=".json,application/json" hidden />
+          </label>
         </div>
       </div>
     </div>
