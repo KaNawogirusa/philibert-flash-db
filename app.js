@@ -226,6 +226,13 @@
         if (!hay.includes(q)) continue;
       }
 
+      const savings =
+        rec.discountEur !== null && rec.discountEur !== undefined
+          ? rec.discountEur
+          : rec.originalPrice !== null && rec.price !== null
+          ? Math.max(0, Number((rec.originalPrice - rec.price).toFixed(2)))
+          : 0;
+
       rows.push({
         id: g.id,
         name: g.name,
@@ -236,6 +243,7 @@
         url: g.url,
         price: rec.price,
         originalPrice: rec.originalPrice,
+        discountEur: savings,
         discountPct: rec.discountPct,
         inStock: rec.inStock,
         bestDiscountPct: g.bestDiscountPct,
@@ -310,7 +318,7 @@
 
     if (rows.length === 0) {
       els.weeklyTbody.innerHTML =
-        '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:28px;">No hay juegos que coincidan con los filtros.</td></tr>';
+        '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);padding:28px;">No hay juegos que coincidan con los filtros.</td></tr>';
       return;
     }
 
@@ -336,6 +344,7 @@
             <td><span class="lang-badge">${escapeHtml(formatLanguage(r.language))}</span></td>
             <td class="num"><span class="price-old">${formatEur(r.originalPrice)}</span></td>
             <td class="num"><span class="price-now">${formatEur(r.price)}</span></td>
+            <td class="num"><span class="savings-val">-${formatEur(r.discountEur)}</span></td>
             <td class="num"><span class="disc-badge ${discountClass(r.discountPct)}">-${r.discountPct}%</span></td>
             <td class="num"><span class="disc-badge ${discountClass(r.bestDiscountPct)}">-${r.bestDiscountPct}%</span></td>
             <td class="num">${r.appearances}</td>

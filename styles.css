@@ -468,6 +468,12 @@ body {
   color: var(--text);
 }
 
+.savings-val {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--steam-green-fg);
+}
+
 /* Iconic SteamDB Discount Badges */
 .disc-badge {
   display: inline-block;
