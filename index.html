@@ -70,6 +70,9 @@
       <button class="tab active" data-tab="weekly" role="tab" aria-selected="true">
         Ofertas de la Semana
       </button>
+      <button class="tab" data-tab="wishlist" role="tab" aria-selected="false">
+        ⭐ Deseados (<span id="tab-wishlist-count">0</span>)
+      </button>
       <button class="tab" data-tab="matrix" role="tab" aria-selected="false">
         Matriz Histórica (% por Martes)
       </button>
@@ -130,6 +133,8 @@
         <button class="chip" data-chip="top30" type="button">⭐ 30% o más</button>
         <button class="chip" data-chip="histlow" type="button">💎 Mínimo histórico</button>
         <button class="chip" data-chip="instock" type="button">✅ Solo en stock</button>
+        <button class="chip" data-chip="wishlist" type="button">★ En deseados (<span id="chip-wishlist-count">0</span>)</button>
+        <button class="chip chip-excluded" data-chip="excluded" type="button">🚫 Ver excluidos (<span id="chip-excluded-count">0</span>)</button>
       </div>
     </section>
 
@@ -155,6 +160,7 @@
               <th class="sortable num active-sort desc" data-sort="discountPct">Descuento <span class="sort-ind">▼</span></th>
               <th class="sortable num" data-sort="bestDiscountPct">Mejor Hist. <span class="sort-ind"></span></th>
               <th class="sortable num" data-sort="appearances">Semanas <span class="sort-ind"></span></th>
+              <th class="col-prefs">Lista</th>
               <th class="col-link">Tienda</th>
             </tr>
           </thead>
@@ -166,7 +172,34 @@
       <div class="cards-grid" id="weekly-cards-grid" hidden></div>
     </section>
 
-    <!-- Tab 2: Weekly Matrix (Games x Tuesdays) -->
+    <!-- Tab 2: Wishlist -->
+    <section class="tab-panel" id="panel-wishlist">
+      <div class="table-info-bar">
+        <span id="wishlist-count">0 juegos en tu lista de deseados</span>
+        <span class="hint">Se guarda localmente en tu navegador (localStorage)</span>
+      </div>
+      <div class="table-wrap">
+        <table class="db-table" id="wishlist-table">
+          <thead>
+            <tr>
+              <th class="col-img">Juego</th>
+              <th></th>
+              <th>Editorial</th>
+              <th>Idioma</th>
+              <th>Estado actual</th>
+              <th class="num">Último precio</th>
+              <th class="num">Último %</th>
+              <th class="num">Mejor Hist.</th>
+              <th class="col-prefs">Quitar</th>
+              <th class="col-link">Tienda</th>
+            </tr>
+          </thead>
+          <tbody id="wishlist-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Weekly Matrix (Games x Tuesdays) -->
     <section class="tab-panel" id="panel-matrix">
       <div class="table-info-bar">
         <span id="matrix-count">Mostrando 0 juegos</span>
@@ -203,6 +236,12 @@
             <a class="btn btn-bgg btn-sm" id="modal-bgg-link" href="#" target="_blank" rel="noopener noreferrer">
               Ver en BGG ↗
             </a>
+            <button class="btn btn-secondary btn-sm" id="modal-wish-btn" type="button">
+              ☆ Deseado
+            </button>
+            <button class="btn btn-secondary btn-sm" id="modal-exclude-btn" type="button">
+              🚫 Excluir
+            </button>
           </div>
         </div>
       </div>

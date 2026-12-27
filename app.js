@@ -1,6 +1,25 @@
 (function () {
   "use strict";
 
+  const STORAGE_WISH = "philibertdb_wishlist";
+  const STORAGE_EXCL = "philibertdb_excluded";
+
+  function loadIdSet(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr.map(String) : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveIdSet(key, set) {
+    try {
+      localStorage.setItem(key, JSON.stringify(Array.from(set)));
+    } catch (e) {}
+  }
+
   const state = {
     db: null,
     activeTab: "weekly",
@@ -12,6 +31,11 @@
     minDiscount: 0,
     onlyHistLow: false,
     onlyInStock: false,
+    onlyWishlist: false,
+    showExcluded: false,
+    wishlist: loadIdSet(STORAGE_WISH),
+    excluded: loadIdSet(STORAGE_EXCL),
+    modalPid: null,
     sortKey: "discountPct",
     sortDir: "desc",
   };
@@ -39,6 +63,11 @@
     viewToggle: document.getElementById("view-toggle"),
     viewBtns: document.querySelectorAll(".view-btn"),
     chips: document.querySelectorAll(".chip"),
+    tabWishlistCount: document.getElementById("tab-wishlist-count"),
+    chipWishlistCount: document.getElementById("chip-wishlist-count"),
+    chipExcludedCount: document.getElementById("chip-excluded-count"),
+    wishlistCount: document.getElementById("wishlist-count"),
+    wishlistTbody: document.getElementById("wishlist-tbody"),
     weeklyCount: document.getElementById("weekly-count"),
     weeklyTableWrap: document.getElementById("weekly-table-wrap"),
     weeklyTbody: document.getElementById("weekly-tbody"),
@@ -56,6 +85,8 @@
     modalBrand: document.getElementById("modal-brand"),
     modalLink: document.getElementById("modal-link"),
     modalBggLink: document.getElementById("modal-bgg-link"),
+    modalWishBtn: document.getElementById("modal-wish-btn"),
+    modalExcludeBtn: document.getElementById("modal-exclude-btn"),
     modalBestPct: document.getElementById("modal-best-pct"),
     modalLowestPrice: document.getElementById("modal-lowest-price"),
     modalAppearances: document.getElementById("modal-appearances"),
@@ -104,6 +135,51 @@
       "French, English": "🇫🇷🇬🇧 FR / EN",
     };
     return map[lang] || lang;
+  }
+
+  function updatePrefCounters() {
+    els.tabWishlistCount.textContent = state.wishlist.size;
+    els.chipWishlistCount.textContent = state.wishlist.size;
+    els.chipExcludedCount.textContent = state.excluded.size;
+  }
+
+  function toggleWishlist(pid) {
+    pid = String(pid);
+    if (state.wishlist.has(pid)) {
+      state.wishlist.delete(pid);
+    } else {
+      state.wishlist.add(pid);
+      state.excluded.delete(pid);
+      saveIdSet(STORAGE_EXCL, state.excluded);
+    }
+    saveIdSet(STORAGE_WISH, state.wishlist);
+    updatePrefCounters();
+    if (state.modalPid === pid) syncModalPrefButtons(pid);
+    renderActiveView();
+  }
+
+  function toggleExcluded(pid) {
+    pid = String(pid);
+    if (state.excluded.has(pid)) {
+      state.excluded.delete(pid);
+    } else {
+      state.excluded.add(pid);
+      state.wishlist.delete(pid);
+      saveIdSet(STORAGE_WISH, state.wishlist);
+    }
+    saveIdSet(STORAGE_EXCL, state.excluded);
+    updatePrefCounters();
+    if (state.modalPid === pid) syncModalPrefButtons(pid);
+    renderActiveView();
+  }
+
+  function syncModalPrefButtons(pid) {
+    const isWished = state.wishlist.has(pid);
+    const isExcl = state.excluded.has(pid);
+    els.modalWishBtn.textContent = isWished ? "★ En deseados" : "☆ Deseado";
+    els.modalWishBtn.classList.toggle("btn-wish-active", isWished);
+    els.modalExcludeBtn.textContent = isExcl ? "↩ Restaurar juego" : "🚫 Excluir";
+    els.modalExcludeBtn.classList.toggle("btn-exclude-active", isExcl);
   }
 
   async function loadDatabase() {
@@ -214,6 +290,16 @@
       const rec = (g.history || []).find((h) => h.weekId === weekId);
       if (!rec) continue;
 
+      const isExcluded = state.excluded.has(String(g.id));
+      const isWished = state.wishlist.has(String(g.id));
+
+      if (state.showExcluded) {
+        if (!isExcluded) continue;
+      } else {
+        if (isExcluded) continue;
+      }
+      if (state.onlyWishlist && !isWished) continue;
+
       if (state.category && g.category !== state.category) continue;
       if (state.language && g.language !== state.language) continue;
       if (rec.discountPct < state.minDiscount) continue;
@@ -281,11 +367,17 @@
       }
 
       els.weeklyCardsGrid.innerHTML = rows
-        .map(
-          (r) => `
+        .map((r) => {
+          const isWished = state.wishlist.has(String(r.id));
+          const isExcl = state.excluded.has(String(r.id));
+          return `
           <article class="deal-card" data-pid="${escapeHtml(r.id)}">
             <div class="deal-card-media">
               <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.name)}" loading="lazy" />
+              <div class="deal-card-actions">
+                <button class="pref-btn ${isWished ? "wished" : ""}" data-action="wish" data-pid="${escapeHtml(r.id)}" title="${isWished ? "Quitar de deseados" : "Agregar a deseados"}" type="button">${isWished ? "★" : "☆"}</button>
+                <button class="pref-btn ${isExcl ? "excluded" : ""}" data-action="exclude" data-pid="${escapeHtml(r.id)}" title="${isExcl ? "Restaurar juego" : "Excluir juego"}" type="button">${isExcl ? "↩" : "🚫"}</button>
+              </div>
               <span class="disc-badge deal-card-disc ${discountClass(r.discountPct)}">-${r.discountPct}%</span>
             </div>
             <div class="deal-card-body">
@@ -307,8 +399,8 @@
               </div>
             </div>
           </article>
-        `
-        )
+        `;
+        })
         .join("");
       return;
     }
@@ -318,7 +410,7 @@
 
     if (rows.length === 0) {
       els.weeklyTbody.innerHTML =
-        '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);padding:28px;">No hay juegos que coincidan con los filtros.</td></tr>';
+        '<tr><td colspan="12" style="text-align:center;color:var(--text-muted);padding:28px;">No hay juegos que coincidan con los filtros.</td></tr>';
       return;
     }
 
@@ -328,6 +420,8 @@
         if (r.isNew) tags.push('<span class="tag tag-new">Nuevo</span>');
         if (r.isHistLow && r.appearances > 1) tags.push('<span class="tag tag-low">Mínimo hist.</span>');
         if (!r.inStock) tags.push('<span class="tag tag-oos">Agotado</span>');
+        const isWished = state.wishlist.has(String(r.id));
+        const isExcl = state.excluded.has(String(r.id));
 
         return `
           <tr data-pid="${escapeHtml(r.id)}">
@@ -348,6 +442,12 @@
             <td class="num"><span class="disc-badge ${discountClass(r.discountPct)}">-${r.discountPct}%</span></td>
             <td class="num"><span class="disc-badge ${discountClass(r.bestDiscountPct)}">-${r.bestDiscountPct}%</span></td>
             <td class="num">${r.appearances}</td>
+            <td class="col-prefs">
+              <div class="pref-btns">
+                <button class="pref-btn ${isWished ? "wished" : ""}" data-action="wish" data-pid="${escapeHtml(r.id)}" title="${isWished ? "Quitar de deseados" : "Agregar a deseados"}" type="button">${isWished ? "★" : "☆"}</button>
+                <button class="pref-btn ${isExcl ? "excluded" : ""}" data-action="exclude" data-pid="${escapeHtml(r.id)}" title="${isExcl ? "Restaurar juego" : "Excluir juego"}" type="button">${isExcl ? "↩" : "🚫"}</button>
+              </div>
+            </td>
             <td class="col-link">
               <div class="store-links">
                 <a class="ext-btn ext-btn-philibert" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
@@ -369,6 +469,8 @@
     const q = state.search.trim().toLowerCase();
 
     const games = Object.values(state.db.games || {}).filter((g) => {
+      if (state.excluded.has(String(g.id))) return false;
+      if (state.onlyWishlist && !state.wishlist.has(String(g.id))) return false;
       if (state.category && g.category !== state.category) return false;
       if (g.bestDiscountPct < state.minDiscount) return false;
       if (q) {
@@ -421,6 +523,66 @@
             <td class="num"><span class="disc-badge ${discountClass(g.bestDiscountPct)}">-${g.bestDiscountPct}%</span></td>
             <td class="num">${(g.history || []).length}</td>
             ${cells}
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderWishlistTab() {
+    const currentWeekId = state.db.currentWeekId;
+    const wishedGames = Array.from(state.wishlist)
+      .map((pid) => (state.db.games || {})[pid])
+      .filter(Boolean);
+
+    els.wishlistCount.textContent = `${wishedGames.length} ${wishedGames.length === 1 ? "juego" : "juegos"} en tu lista de deseados`;
+
+    if (wishedGames.length === 0) {
+      els.wishlistTbody.innerHTML =
+        '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:28px;">Todavía no agregaste juegos a deseados. Haz clic en ☆ en cualquier juego.</td></tr>';
+      return;
+    }
+
+    wishedGames.sort((a, b) => {
+      const aActive = (a.history || []).some((h) => h.weekId === currentWeekId) ? 1 : 0;
+      const bActive = (b.history || []).some((h) => h.weekId === currentWeekId) ? 1 : 0;
+      return bActive - aActive || b.bestDiscountPct - a.bestDiscountPct;
+    });
+
+    els.wishlistTbody.innerHTML = wishedGames
+      .map((g) => {
+        const hist = (g.history || []).slice().sort((a, b) => a.weekId.localeCompare(b.weekId));
+        const latest = hist[hist.length - 1] || {};
+        const isActiveNow = latest.weekId === currentWeekId;
+        return `
+          <tr data-pid="${escapeHtml(g.id)}">
+            <td class="col-img">
+              <img class="thumb" src="${escapeHtml(g.image)}" alt="" loading="lazy" />
+            </td>
+            <td>
+              <div class="game-title-cell">
+                <span class="game-name">${escapeHtml(g.name)}</span>
+              </div>
+            </td>
+            <td>${escapeHtml(g.brand || "—")}</td>
+            <td><span class="lang-badge">${escapeHtml(formatLanguage(g.language))}</span></td>
+            <td>${
+              isActiveNow
+                ? '<span class="tag tag-low">En Flash Sale ahora</span>'
+                : `<span class="tag tag-oos">Última vez: ${escapeHtml(latest.weekId || "—")}</span>`
+            }</td>
+            <td class="num"><span class="price-now">${formatEur(latest.price)}</span></td>
+            <td class="num"><span class="disc-badge ${discountClass(latest.discountPct || 0)}">-${latest.discountPct || 0}%</span></td>
+            <td class="num"><span class="disc-badge ${discountClass(g.bestDiscountPct)}">-${g.bestDiscountPct}%</span></td>
+            <td class="col-prefs">
+              <button class="pref-btn wished" data-action="wish" data-pid="${escapeHtml(g.id)}" title="Quitar de deseados" type="button">★</button>
+            </td>
+            <td class="col-link">
+              <div class="store-links">
+                <a class="ext-btn ext-btn-philibert" href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Philibert ↗</a>
+                <a class="ext-btn ext-btn-bgg" href="${escapeHtml(bggSearchUrl(g.name))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">BGG ↗</a>
+              </div>
+            </td>
           </tr>
         `;
       })
@@ -521,6 +683,9 @@
 
     const history = (g.history || []).slice().sort((a, b) => a.weekId.localeCompare(b.weekId));
 
+    state.modalPid = String(pid);
+    syncModalPrefButtons(state.modalPid);
+
     els.modalImg.src = g.image || "";
     els.modalTitle.textContent = g.name;
     els.modalBrand.textContent = [g.brand, g.category, formatLanguage(g.language)].filter(Boolean).join(" • ");
@@ -587,11 +752,13 @@
   }
 
   function renderActiveView() {
-    els.filtersToolbar.style.display = state.activeTab === "archive" ? "none" : "flex";
+    const showToolbar = state.activeTab === "weekly" || state.activeTab === "matrix";
+    els.filtersToolbar.style.display = showToolbar ? "flex" : "none";
     els.weekSelectWrap.style.display = state.activeTab === "weekly" ? "flex" : "none";
     els.viewToggle.style.display = state.activeTab === "weekly" ? "inline-flex" : "none";
 
     if (state.activeTab === "weekly") renderWeekly();
+    if (state.activeTab === "wishlist") renderWishlistTab();
     if (state.activeTab === "matrix") renderMatrix();
     if (state.activeTab === "archive") renderArchive();
   }
@@ -622,10 +789,14 @@
         state.minDiscount = 0;
         state.onlyHistLow = false;
         state.onlyInStock = false;
+        state.onlyWishlist = false;
+        state.showExcluded = false;
         if (mode === "top50") state.minDiscount = 50;
         if (mode === "top30") state.minDiscount = 30;
         if (mode === "histlow") state.onlyHistLow = true;
         if (mode === "instock") state.onlyInStock = true;
+        if (mode === "wishlist") state.onlyWishlist = true;
+        if (mode === "excluded") state.showExcluded = true;
         els.minDiscountSelect.value = String(state.minDiscount);
         renderActiveView();
       });
@@ -677,13 +848,45 @@
     });
 
     els.weeklyTbody.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (btn) {
+        e.stopPropagation();
+        if (btn.dataset.action === "wish") toggleWishlist(btn.dataset.pid);
+        if (btn.dataset.action === "exclude") toggleExcluded(btn.dataset.pid);
+        return;
+      }
       const tr = e.target.closest("tr[data-pid]");
       if (tr) openGameModal(tr.dataset.pid);
     });
 
     els.weeklyCardsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (btn) {
+        e.stopPropagation();
+        if (btn.dataset.action === "wish") toggleWishlist(btn.dataset.pid);
+        if (btn.dataset.action === "exclude") toggleExcluded(btn.dataset.pid);
+        return;
+      }
       const card = e.target.closest(".deal-card[data-pid]");
       if (card) openGameModal(card.dataset.pid);
+    });
+
+    els.wishlistTbody.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action='wish']");
+      if (btn) {
+        e.stopPropagation();
+        toggleWishlist(btn.dataset.pid);
+        return;
+      }
+      const tr = e.target.closest("tr[data-pid]");
+      if (tr) openGameModal(tr.dataset.pid);
+    });
+
+    els.modalWishBtn.addEventListener("click", () => {
+      if (state.modalPid) toggleWishlist(state.modalPid);
+    });
+    els.modalExcludeBtn.addEventListener("click", () => {
+      if (state.modalPid) toggleExcluded(state.modalPid);
     });
 
     els.matrixTbody.addEventListener("click", (e) => {
@@ -718,6 +921,7 @@
     try {
       state.db = await loadDatabase();
       initSelectors();
+      updatePrefCounters();
       updateKPIs();
       bindEvents();
       renderActiveView();

@@ -558,6 +558,77 @@ body {
   white-space: nowrap;
 }
 
+/* Wishlist & Excluded actions */
+.col-prefs { white-space: nowrap; text-align: center; }
+
+.pref-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pref-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.pref-btn:hover {
+  color: var(--text);
+  border-color: #4b5f7a;
+  background: var(--bg-hover);
+}
+.pref-btn.wished {
+  background: rgba(255, 209, 102, 0.18);
+  border-color: rgba(255, 209, 102, 0.55);
+  color: #ffd166;
+}
+.pref-btn.excluded {
+  background: var(--red-bg);
+  border-color: rgba(239, 83, 80, 0.5);
+  color: var(--red);
+}
+
+.deal-card-actions {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+}
+.deal-card-actions .pref-btn {
+  background: rgba(18, 22, 28, 0.85);
+  backdrop-filter: blur(4px);
+}
+.deal-card-actions .pref-btn.wished {
+  background: rgba(70, 52, 12, 0.92);
+}
+
+.chip-excluded.active {
+  background: var(--red-bg);
+  color: var(--red);
+  border-color: rgba(239, 83, 80, 0.55);
+}
+
+.btn-wish-active {
+  background: rgba(255, 209, 102, 0.18);
+  border-color: rgba(255, 209, 102, 0.55);
+  color: #ffd166;
+}
+.btn-exclude-active {
+  background: var(--red-bg);
+  border-color: rgba(239, 83, 80, 0.55);
+  color: var(--red);
+}
+
 /* Cards / Grid View */
 .cards-grid {
   display: grid;
