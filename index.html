@@ -98,6 +98,13 @@
           </label>
 
           <label class="filter-item">
+            <span>Idioma:</span>
+            <select id="language-select">
+              <option value="">Todos</option>
+            </select>
+          </label>
+
+          <label class="filter-item">
             <span>Descuento:</span>
             <select id="min-discount-select">
               <option value="0">Todos</option>
@@ -140,6 +147,7 @@
               <th class="col-img">Juego</th>
               <th class="sortable" data-sort="name"><span class="sort-ind"></span></th>
               <th class="sortable" data-sort="brand">Editorial <span class="sort-ind"></span></th>
+              <th class="sortable" data-sort="language">Idioma <span class="sort-ind"></span></th>
               <th class="sortable num" data-sort="originalPrice">Original <span class="sort-ind"></span></th>
               <th class="sortable num" data-sort="price">Precio <span class="sort-ind"></span></th>
               <th class="sortable num active-sort desc" data-sort="discountPct">Descuento <span class="sort-ind">▼</span></th>
@@ -186,9 +194,14 @@
           <div class="modal-badges" id="modal-badges"></div>
           <h2 id="modal-title">Juego</h2>
           <p class="modal-brand" id="modal-brand"></p>
-          <a class="btn btn-primary btn-sm" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">
-            Ver en Philibert ↗
-          </a>
+          <div class="modal-actions">
+            <a class="btn btn-primary btn-sm" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">
+              Ver en Philibert ↗
+            </a>
+            <a class="btn btn-bgg btn-sm" id="modal-bgg-link" href="#" target="_blank" rel="noopener noreferrer">
+              Ver en BGG ↗
+            </a>
+          </div>
         </div>
       </div>
 

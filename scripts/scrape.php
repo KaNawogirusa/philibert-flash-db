@@ -340,6 +340,90 @@ foreach ($allItems as $pid => $item) {
     $db['games'][$pid]['lowestPrice'] = $lowestPrice;
 }
 
+// Fetch missing languages in batches using curl_multi
+function extractLanguageFromHtml(string $html): string
+{
+    if ($html === '') {
+        return '';
+    }
+    libxml_use_internal_errors(true);
+    $doc = new DOMDocument();
+    $doc->loadHTML('<?xml encoding="utf-8" ?>' . $html);
+    libxml_clear_errors();
+    $xpath = new DOMXPath($doc);
+    $items = $xpath->query('//ul[contains(@class,"product-top-features")]//li[contains(@class,"product-top-features__item")]');
+    foreach ($items as $li) {
+        $text = trim(preg_replace('/\s+/', ' ', $li->textContent));
+        if ($text === '') {
+            continue;
+        }
+        // Skip age, duration, player count items
+        if (preg_match('/(years? old|player|mn\b|\dh\b|from \d)/i', $text)) {
+            continue;
+        }
+        return $text;
+    }
+    return '';
+}
+
+function fetchLanguagesBatch(array $urlsByPid, int $concurrency = 10): array
+{
+    $results = [];
+    if (empty($urlsByPid) || !function_exists('curl_multi_init')) {
+        return $results;
+    }
+    $chunks = array_chunk($urlsByPid, $concurrency, true);
+    foreach ($chunks as $chunk) {
+        $mh = curl_multi_init();
+        $handles = [];
+        foreach ($chunk as $pid => $url) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_TIMEOUT => 20,
+                CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
+                CURLOPT_SSL_VERIFYPEER => true,
+            ]);
+            curl_multi_add_handle($mh, $ch);
+            $handles[$pid] = $ch;
+        }
+        $running = null;
+        do {
+            $status = curl_multi_exec($mh, $running);
+            if ($running) {
+                curl_multi_select($mh, 0.5);
+            }
+        } while ($running > 0 && $status === CURLM_OK);
+
+        foreach ($handles as $pid => $ch) {
+            $html = curl_multi_getcontent($ch);
+            $lang = is_string($html) ? extractLanguageFromHtml($html) : '';
+            $results[$pid] = $lang !== '' ? $lang : 'N/A';
+            curl_multi_remove_handle($mh, $ch);
+            curl_close($ch);
+        }
+        curl_multi_close($mh);
+        usleep(150000);
+    }
+    return $results;
+}
+
+$needLang = [];
+foreach ($allItems as $pid => $item) {
+    $existingLang = $db['games'][$pid]['language'] ?? '';
+    if ($existingLang === '' || $existingLang === 'N/A') {
+        $needLang[$pid] = $item['url'];
+    }
+}
+if (!empty($needLang)) {
+    echo "Fetching language for " . count($needLang) . " games...\n";
+    $langs = fetchLanguagesBatch($needLang, 10);
+    foreach ($langs as $pid => $lang) {
+        $db['games'][$pid]['language'] = $lang;
+    }
+}
+
 $db['lastUpdated'] = $nowIso;
 $db['currentWeekId'] = $db['weeks'][0]['weekId'] ?? $weekId;
 

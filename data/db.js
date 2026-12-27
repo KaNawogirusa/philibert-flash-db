@@ -1,10 +1,10 @@
 window.PHILIBERT_DB = {
-    "lastUpdated": "2026-12-26T23:13:46+00:00",
+    "lastUpdated": "2026-12-27T00:46:06+00:00",
     "currentWeekId": "2026-12-22",
     "weeks": [
         {
             "weekId": "2026-12-22",
-            "scrapedAt": "2026-12-26T23:13:46+00:00",
+            "scrapedAt": "2026-12-27T00:46:06+00:00",
             "countdownEnd": "2026-12-29 12:00:00",
             "totalGames": 200,
             "avgDiscountPct": 39.4,
@@ -237,9 +237,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.6,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "180380": {
             "id": 180380,
@@ -264,9 +265,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.48,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "161989": {
             "id": 161989,
@@ -291,9 +293,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 2.08,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "138027": {
             "id": 138027,
@@ -318,9 +321,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.19,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "178821": {
             "id": 178821,
@@ -345,9 +349,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "80503": {
             "id": 80503,
@@ -372,9 +377,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "185181": {
             "id": 185181,
@@ -400,9 +406,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.49,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "103734": {
             "id": 103734,
@@ -427,9 +434,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 6.49,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "135870": {
             "id": 135870,
@@ -454,9 +462,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 71.96,
                     "discountPct": 80,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "150058": {
             "id": 150058,
@@ -481,9 +490,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 7.16,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141041": {
             "id": 141041,
@@ -509,9 +519,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 2.5,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "134061": {
             "id": 134061,
@@ -536,9 +547,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 25.17,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "146304": {
             "id": 146304,
@@ -563,9 +575,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 13.93,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "117902": {
             "id": 117902,
@@ -590,9 +603,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 25.93,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "167727": {
             "id": 167727,
@@ -618,9 +632,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 9.06,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "132301": {
             "id": 132301,
@@ -645,9 +660,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 38.92,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "118045": {
             "id": 118045,
@@ -672,9 +688,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 10.45,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "12619": {
             "id": 12619,
@@ -699,9 +716,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 26.94,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "142911": {
             "id": 142911,
@@ -726,9 +744,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.59,
                     "discountPct": 90,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "111143": {
             "id": 111143,
@@ -753,9 +772,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 26.98,
                     "discountPct": 45,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "171565": {
             "id": 171565,
@@ -780,9 +800,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 8.42,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French, English, German"
         },
         "165189": {
             "id": 165189,
@@ -808,9 +829,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 11.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "125504": {
             "id": 125504,
@@ -835,9 +857,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 67.45,
                     "discountPct": 45,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "145889": {
             "id": 145889,
@@ -862,9 +885,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 17.67,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "108969": {
             "id": 108969,
@@ -889,9 +913,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 12.75,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "90817": {
             "id": 90817,
@@ -916,9 +941,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 2.85,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "112465": {
             "id": 112465,
@@ -943,9 +969,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.16,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "167719": {
             "id": 167719,
@@ -971,9 +998,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 10.47,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "181882": {
             "id": 181882,
@@ -999,9 +1027,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "181905": {
             "id": 181905,
@@ -1027,9 +1056,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "188214": {
             "id": 188214,
@@ -1054,9 +1084,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5,
                     "discountPct": 17,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "117968": {
             "id": 117968,
@@ -1081,9 +1112,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 23.97,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "171580": {
             "id": 171580,
@@ -1108,9 +1140,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 10.37,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "145520": {
             "id": 145520,
@@ -1135,9 +1168,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 9,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "187799": {
             "id": 187799,
@@ -1162,9 +1196,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 17.47,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "187158": {
             "id": 187158,
@@ -1189,9 +1224,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 12.25,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French, English, German"
         },
         "176801": {
             "id": 176801,
@@ -1216,9 +1252,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 6,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "176875": {
             "id": 176875,
@@ -1243,9 +1280,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 11.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "144737": {
             "id": 144737,
@@ -1270,9 +1308,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.88,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English, Spanish, French"
         },
         "181898": {
             "id": 181898,
@@ -1298,9 +1337,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "137123": {
             "id": 137123,
@@ -1326,9 +1366,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.35,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "108274": {
             "id": 108274,
@@ -1354,9 +1395,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.42,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "184037": {
             "id": 184037,
@@ -1381,9 +1423,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 32.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "Japanese"
         },
         "185891": {
             "id": 185891,
@@ -1409,9 +1452,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 1.77,
                     "discountPct": 35,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "164129": {
             "id": 164129,
@@ -1437,9 +1481,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 14.97,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "175980": {
             "id": 175980,
@@ -1464,9 +1509,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 17.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "134444": {
             "id": 134444,
@@ -1491,9 +1537,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 29.94,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "154954": {
             "id": 154954,
@@ -1518,9 +1565,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 20.37,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "102567": {
             "id": 102567,
@@ -1545,9 +1593,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.47,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French, English"
         },
         "168689": {
             "id": 168689,
@@ -1572,9 +1621,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.05,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "152199": {
             "id": 152199,
@@ -1599,9 +1649,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 7.16,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "177453": {
             "id": 177453,
@@ -1626,9 +1677,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5.47,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "181915": {
             "id": 181915,
@@ -1654,9 +1706,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "137082": {
             "id": 137082,
@@ -1682,9 +1735,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.35,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "137281": {
             "id": 137281,
@@ -1710,9 +1764,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.35,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "176385": {
             "id": 176385,
@@ -1738,9 +1793,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 2.1,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "151906": {
             "id": 151906,
@@ -1765,9 +1821,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.58,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "160785": {
             "id": 160785,
@@ -1793,9 +1850,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 11.22,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "183215": {
             "id": 183215,
@@ -1820,9 +1878,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 12,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "179987": {
             "id": 179987,
@@ -1847,9 +1906,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "176880": {
             "id": 176880,
@@ -1874,9 +1934,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.59,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "174025": {
             "id": 174025,
@@ -1901,9 +1962,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 9,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "184937": {
             "id": 184937,
@@ -1928,9 +1990,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 40.05,
                     "discountPct": 45,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French, English"
         },
         "131096": {
             "id": 131096,
@@ -1956,9 +2019,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 27.9,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "156459": {
             "id": 156459,
@@ -1984,9 +2048,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 21.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "106466": {
             "id": 106466,
@@ -2011,9 +2076,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.45,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "129728": {
             "id": 129728,
@@ -2038,9 +2104,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 13.98,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "160225": {
             "id": 160225,
@@ -2065,9 +2132,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 10.17,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "130126": {
             "id": 130126,
@@ -2092,9 +2160,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.88,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141047": {
             "id": 141047,
@@ -2120,9 +2189,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141043": {
             "id": 141043,
@@ -2148,9 +2218,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 7.5,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141046": {
             "id": 141046,
@@ -2176,9 +2247,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "179457": {
             "id": 179457,
@@ -2204,9 +2276,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "181916": {
             "id": 181916,
@@ -2232,9 +2305,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "137096": {
             "id": 137096,
@@ -2260,9 +2334,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0.35,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "169513": {
             "id": 169513,
@@ -2288,9 +2363,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.9,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "175857": {
             "id": 175857,
@@ -2315,9 +2391,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 10.79,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French, German"
         },
         "176877": {
             "id": 176877,
@@ -2342,9 +2419,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 9.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "176881": {
             "id": 176881,
@@ -2369,9 +2447,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 2.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "180516": {
             "id": 180516,
@@ -2396,9 +2475,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 7.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "183579": {
             "id": 183579,
@@ -2423,9 +2503,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.19,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "183578": {
             "id": 183578,
@@ -2450,9 +2531,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 11.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "184935": {
             "id": 184935,
@@ -2477,9 +2559,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5.9,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "156460": {
             "id": 156460,
@@ -2505,9 +2588,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 22.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "166245": {
             "id": 166245,
@@ -2533,9 +2617,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.74,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "136227": {
             "id": 136227,
@@ -2561,9 +2646,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 6.47,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "122854": {
             "id": 122854,
@@ -2588,9 +2674,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 10.45,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "133582": {
             "id": 133582,
@@ -2615,9 +2702,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 33.97,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "160238": {
             "id": 160238,
@@ -2642,9 +2730,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 20.95,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "160787": {
             "id": 160787,
@@ -2670,9 +2759,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5.98,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "114933": {
             "id": 114933,
@@ -2697,9 +2787,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 2.85,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "177454": {
             "id": 177454,
@@ -2724,9 +2815,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5.47,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "177455": {
             "id": 177455,
@@ -2751,9 +2843,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 6.47,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "35963": {
             "id": 35963,
@@ -2778,9 +2871,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.59,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "179455": {
             "id": 179455,
@@ -2806,9 +2900,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "179456": {
             "id": 179456,
@@ -2834,9 +2929,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "179458": {
             "id": 179458,
@@ -2862,9 +2958,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "179460": {
             "id": 179460,
@@ -2890,9 +2987,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "179462": {
             "id": 179462,
@@ -2918,9 +3016,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "103105": {
             "id": 103105,
@@ -2946,9 +3045,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 1.8,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "101478": {
             "id": 101478,
@@ -2974,9 +3074,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 1.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "103107": {
             "id": 103107,
@@ -3002,9 +3103,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 1.8,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "68652": {
             "id": 68652,
@@ -3030,9 +3132,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 1.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "116630": {
             "id": 116630,
@@ -3059,9 +3162,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.79,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "181987": {
             "id": 181987,
@@ -3086,9 +3190,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 39.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "Japanese"
         },
         "161904": {
             "id": 161904,
@@ -3114,9 +3219,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 8.99,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "169497": {
             "id": 169497,
@@ -3142,9 +3248,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.6,
                     "discountPct": 80,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "183592": {
             "id": 183592,
@@ -3169,9 +3276,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 6,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "183591": {
             "id": 183591,
@@ -3196,9 +3304,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 15,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "183214": {
             "id": 183214,
@@ -3223,9 +3332,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.99,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141441": {
             "id": 141441,
@@ -3251,9 +3361,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 13.41,
                     "discountPct": 90,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "141426": {
             "id": 141426,
@@ -3279,9 +3390,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 13.41,
                     "discountPct": 90,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "177722": {
             "id": 177722,
@@ -3307,9 +3419,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 128.75,
                     "discountPct": 92,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "German"
         },
         "141425": {
             "id": 141425,
@@ -3335,9 +3448,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 13.41,
                     "discountPct": 90,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "177730": {
             "id": 177730,
@@ -3363,9 +3477,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 165.55,
                     "discountPct": 92,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "26143": {
             "id": 26143,
@@ -3390,9 +3505,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 11.94,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "138522": {
             "id": 138522,
@@ -3417,9 +3533,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 23.03,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "148406": {
             "id": 148406,
@@ -3444,9 +3561,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 18.82,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "128170": {
             "id": 128170,
@@ -3471,9 +3589,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 18.45,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "143028": {
             "id": 143028,
@@ -3498,9 +3617,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 10.17,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "115442": {
             "id": 115442,
@@ -3525,9 +3645,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 8,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "99549": {
             "id": 99549,
@@ -3552,9 +3673,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 21.21,
                     "discountPct": 85,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "143849": {
             "id": 143849,
@@ -3579,9 +3701,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 8.07,
                     "discountPct": 85,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "144680": {
             "id": 144680,
@@ -3606,9 +3729,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.87,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141420": {
             "id": 141420,
@@ -3634,9 +3758,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 225.51,
                     "discountPct": 94,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "155256": {
             "id": 155256,
@@ -3661,9 +3786,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 17.47,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "118798": {
             "id": 118798,
@@ -3688,9 +3814,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 12.66,
                     "discountPct": 85,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "113325": {
             "id": 113325,
@@ -3715,9 +3842,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 14.31,
                     "discountPct": 90,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "148588": {
             "id": 148588,
@@ -3742,9 +3870,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 9.95,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "113821": {
             "id": 113821,
@@ -3769,9 +3898,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 22.03,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "153870": {
             "id": 153870,
@@ -3796,9 +3926,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 13.23,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "134447": {
             "id": 134447,
@@ -3823,9 +3954,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5.96,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "165932": {
             "id": 165932,
@@ -3851,9 +3983,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 58.47,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "177135": {
             "id": 177135,
@@ -3879,9 +4012,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 132.95,
                     "discountPct": 95,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "German"
         },
         "185048": {
             "id": 185048,
@@ -3906,9 +4040,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 25.5,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "184940": {
             "id": 184940,
@@ -3933,9 +4068,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 16.23,
                     "discountPct": 55,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "167890": {
             "id": 167890,
@@ -3961,9 +4097,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.74,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "155770": {
             "id": 155770,
@@ -3989,9 +4126,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 6.25,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "73628": {
             "id": 73628,
@@ -4016,9 +4154,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 1.33,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "146806": {
             "id": 146806,
@@ -4044,9 +4183,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 16.08,
                     "discountPct": 35,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "126933": {
             "id": 126933,
@@ -4072,9 +4212,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 22.5,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "123418": {
             "id": 123418,
@@ -4099,9 +4240,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 6.45,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "144743": {
             "id": 144743,
@@ -4127,9 +4269,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 12.47,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "96659": {
             "id": 96659,
@@ -4156,9 +4299,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 7.48,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "96702": {
             "id": 96702,
@@ -4185,9 +4329,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.48,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "125345": {
             "id": 125345,
@@ -4213,9 +4358,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5.98,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "114931": {
             "id": 114931,
@@ -4241,9 +4387,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 6.47,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "144297": {
             "id": 144297,
@@ -4268,9 +4415,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 13.25,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "125096": {
             "id": 125096,
@@ -4295,9 +4443,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 13.45,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "113324": {
             "id": 113324,
@@ -4323,9 +4472,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 8.92,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "126729": {
             "id": 126729,
@@ -4350,9 +4500,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 21.56,
                     "discountPct": 80,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "113895": {
             "id": 113895,
@@ -4377,9 +4528,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 9.81,
                     "discountPct": 90,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "124517": {
             "id": 124517,
@@ -4404,9 +4556,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 11.17,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "136415": {
             "id": 136415,
@@ -4431,9 +4584,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 42.8,
                     "discountPct": 80,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "142496": {
             "id": 142496,
@@ -4458,9 +4612,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 14.93,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "142498": {
             "id": 142498,
@@ -4485,9 +4640,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 12.25,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "138819": {
             "id": 138819,
@@ -4512,9 +4668,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 9.45,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "168506": {
             "id": 168506,
@@ -4540,9 +4697,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 28.66,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "134964": {
             "id": 134964,
@@ -4567,9 +4725,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 8.94,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "117917": {
             "id": 117917,
@@ -4594,9 +4753,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 17.75,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French, English"
         },
         "121057": {
             "id": 121057,
@@ -4621,9 +4781,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 9,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141135": {
             "id": 141135,
@@ -4648,9 +4809,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 12.53,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "134066": {
             "id": 134066,
@@ -4675,9 +4837,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 41.26,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "161635": {
             "id": 161635,
@@ -4702,9 +4865,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 18.87,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "161641": {
             "id": 161641,
@@ -4729,9 +4893,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 18.87,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "161643": {
             "id": 161643,
@@ -4756,9 +4921,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 18.87,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "161634": {
             "id": 161634,
@@ -4783,9 +4949,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 18.87,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "161666": {
             "id": 161666,
@@ -4810,9 +4977,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 18.87,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "161642": {
             "id": 161642,
@@ -4837,9 +5005,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 18.87,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "146560": {
             "id": 146560,
@@ -4864,9 +5033,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 37.73,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "135079": {
             "id": 135079,
@@ -4891,9 +5061,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 17.56,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "129810": {
             "id": 129810,
@@ -4918,9 +5089,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 22.74,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French, Dutch"
         },
         "141905": {
             "id": 141905,
@@ -4945,9 +5117,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 16.19,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141907": {
             "id": 141907,
@@ -4972,9 +5145,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 7.16,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "143638": {
             "id": 143638,
@@ -4999,9 +5173,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5.8,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "127864": {
             "id": 127864,
@@ -5026,9 +5201,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 5.98,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "127865": {
             "id": 127865,
@@ -5053,9 +5229,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 7.48,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "138614": {
             "id": 138614,
@@ -5080,9 +5257,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 16.17,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "160227": {
             "id": 160227,
@@ -5107,9 +5285,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 14.07,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "165585": {
             "id": 165585,
@@ -5135,9 +5314,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 8.55,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "165571": {
             "id": 165571,
@@ -5163,9 +5343,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 14.25,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "164881": {
             "id": 164881,
@@ -5191,9 +5372,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 8.55,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "96929": {
             "id": 96929,
@@ -5219,9 +5401,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 6.28,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "97561": {
             "id": 97561,
@@ -5247,9 +5430,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 13.18,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "87831": {
             "id": 87831,
@@ -5275,9 +5459,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 11.55,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "English"
         },
         "71716": {
             "id": 71716,
@@ -5302,9 +5487,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 3.45,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141045": {
             "id": 141045,
@@ -5330,9 +5516,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.5,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "141044": {
             "id": 141044,
@@ -5358,9 +5545,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 4.5,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "148468": {
             "id": 148468,
@@ -5385,9 +5573,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 68.98,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "French"
         },
         "101484": {
             "id": 101484,
@@ -5413,9 +5602,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 1.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "152717": {
             "id": 152717,
@@ -5440,9 +5630,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 8.39,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "155224": {
             "id": 155224,
@@ -5466,9 +5657,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0,
                     "discountPct": 0,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "158332": {
             "id": 158332,
@@ -5493,9 +5685,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0,
                     "discountPct": 0,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "184041": {
             "id": 184041,
@@ -5520,9 +5713,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 31.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "184050": {
             "id": 184050,
@@ -5547,9 +5741,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 48.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "Japanese"
         },
         "143422": {
             "id": 143422,
@@ -5574,9 +5769,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 0,
                     "discountPct": 0,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "187747": {
             "id": 187747,
@@ -5602,9 +5798,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 15.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "187746": {
             "id": 187746,
@@ -5630,9 +5827,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 19.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "187745": {
             "id": 187745,
@@ -5658,9 +5856,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 19.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         },
         "187116": {
             "id": 187116,
@@ -5685,9 +5884,10 @@ window.PHILIBERT_DB = {
                     "discountEur": 14.76,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-26T23:13:46+00:00"
+                    "scrapedAt": "2026-12-27T00:46:06+00:00"
                 }
-            ]
+            ],
+            "language": "N/A"
         }
     }
 };

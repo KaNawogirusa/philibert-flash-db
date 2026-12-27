@@ -8,6 +8,7 @@
     selectedWeekId: null,
     search: "",
     category: "",
+    language: "",
     minDiscount: 0,
     onlyHistLow: false,
     onlyInStock: false,
@@ -32,6 +33,7 @@
     weekSelectWrap: document.getElementById("week-select-wrap"),
     weekSelect: document.getElementById("week-select"),
     categorySelect: document.getElementById("category-select"),
+    languageSelect: document.getElementById("language-select"),
     minDiscountSelect: document.getElementById("min-discount-select"),
     searchInput: document.getElementById("search-input"),
     viewToggle: document.getElementById("view-toggle"),
@@ -53,6 +55,7 @@
     modalTitle: document.getElementById("modal-title"),
     modalBrand: document.getElementById("modal-brand"),
     modalLink: document.getElementById("modal-link"),
+    modalBggLink: document.getElementById("modal-bgg-link"),
     modalBestPct: document.getElementById("modal-best-pct"),
     modalLowestPrice: document.getElementById("modal-lowest-price"),
     modalAppearances: document.getElementById("modal-appearances"),
@@ -79,6 +82,28 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function bggSearchUrl(name) {
+    const clean = String(name || "")
+      .replace(/\s*-\s*(French|English|VF|VO|Edition).*$/i, "")
+      .trim();
+    return "https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=" + encodeURIComponent(clean || name || "");
+  }
+
+  function formatLanguage(lang) {
+    if (!lang || lang === "N/A") return "—";
+    const map = {
+      "French": "🇫🇷 Francés",
+      "English": "🇬🇧 Inglés",
+      "Spanish": "🇪🇸 Español",
+      "German": "🇩🇪 Alemán",
+      "Italian": "🇮🇹 Italiano",
+      "Multilingual": "🌐 Multi",
+      "Language independent": "🌐 Sin idioma",
+      "French, English": "🇫🇷🇬🇧 FR / EN",
+    };
+    return map[lang] || lang;
   }
 
   async function loadDatabase() {
@@ -125,13 +150,20 @@
     els.weekSelect.value = state.selectedWeekId;
 
     const cats = new Set();
+    const langs = new Set();
     Object.values(state.db.games || {}).forEach((g) => {
       if (g.category) cats.add(g.category);
+      if (g.language && g.language !== "N/A") langs.add(g.language);
     });
     const sortedCats = Array.from(cats).sort();
     els.categorySelect.innerHTML =
       '<option value="">Todas</option>' +
       sortedCats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+    const sortedLangs = Array.from(langs).sort();
+    els.languageSelect.innerHTML =
+      '<option value="">Todos</option>' +
+      sortedLangs.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(formatLanguage(l))}</option>`).join("");
   }
 
   function updateKPIs() {
@@ -183,6 +215,7 @@
       if (!rec) continue;
 
       if (state.category && g.category !== state.category) continue;
+      if (state.language && g.language !== state.language) continue;
       if (rec.discountPct < state.minDiscount) continue;
       if (state.onlyInStock && !rec.inStock) continue;
       const isHistLow = rec.discountPct >= g.bestDiscountPct && rec.discountPct > 0;
@@ -197,6 +230,7 @@
         id: g.id,
         name: g.name,
         brand: g.brand || "—",
+        language: g.language || "",
         category: g.category || "",
         image: g.image,
         url: g.url,
@@ -248,15 +282,20 @@
             </div>
             <div class="deal-card-body">
               <div class="deal-card-title">${escapeHtml(r.name)}</div>
-              <div class="deal-card-brand">${escapeHtml(r.brand)}</div>
+              <div class="deal-card-brand">${escapeHtml(r.brand)} · ${escapeHtml(formatLanguage(r.language))}</div>
               <div class="deal-card-footer">
                 <div>
                   <span class="price-old">${formatEur(r.originalPrice)}</span>
                   <span class="price-now" style="margin-left:6px">${formatEur(r.price)}</span>
                 </div>
-                <a class="ext-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
-                  Philibert ↗
-                </a>
+                <div class="store-links">
+                  <a class="ext-btn ext-btn-philibert" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+                    Philibert ↗
+                  </a>
+                  <a class="ext-btn ext-btn-bgg" href="${escapeHtml(bggSearchUrl(r.name))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+                    BGG ↗
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -271,7 +310,7 @@
 
     if (rows.length === 0) {
       els.weeklyTbody.innerHTML =
-        '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:28px;">No hay juegos que coincidan con los filtros.</td></tr>';
+        '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:28px;">No hay juegos que coincidan con los filtros.</td></tr>';
       return;
     }
 
@@ -294,15 +333,21 @@
               </div>
             </td>
             <td>${escapeHtml(r.brand)}</td>
+            <td><span class="lang-badge">${escapeHtml(formatLanguage(r.language))}</span></td>
             <td class="num"><span class="price-old">${formatEur(r.originalPrice)}</span></td>
             <td class="num"><span class="price-now">${formatEur(r.price)}</span></td>
             <td class="num"><span class="disc-badge ${discountClass(r.discountPct)}">-${r.discountPct}%</span></td>
             <td class="num"><span class="disc-badge ${discountClass(r.bestDiscountPct)}">-${r.bestDiscountPct}%</span></td>
             <td class="num">${r.appearances}</td>
             <td class="col-link">
-              <a class="ext-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
-                Philibert ↗
-              </a>
+              <div class="store-links">
+                <a class="ext-btn ext-btn-philibert" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+                  Philibert ↗
+                </a>
+                <a class="ext-btn ext-btn-bgg" href="${escapeHtml(bggSearchUrl(r.name))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+                  BGG ↗
+                </a>
+              </div>
             </td>
           </tr>
         `;
@@ -469,8 +514,9 @@
 
     els.modalImg.src = g.image || "";
     els.modalTitle.textContent = g.name;
-    els.modalBrand.textContent = [g.brand, g.category].filter(Boolean).join(" • ");
+    els.modalBrand.textContent = [g.brand, g.category, formatLanguage(g.language)].filter(Boolean).join(" • ");
     els.modalLink.href = g.url || "#";
+    els.modalBggLink.href = bggSearchUrl(g.name);
     els.modalBestPct.textContent = `-${g.bestDiscountPct}%`;
     els.modalLowestPrice.textContent = formatEur(g.lowestPrice);
     els.modalAppearances.textContent = history.length;
@@ -584,6 +630,11 @@
 
     els.categorySelect.addEventListener("change", (e) => {
       state.category = e.target.value;
+      renderActiveView();
+    });
+
+    els.languageSelect.addEventListener("change", (e) => {
+      state.language = e.target.value;
       renderActiveView();
     });
 

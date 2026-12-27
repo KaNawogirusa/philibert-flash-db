@@ -13,7 +13,7 @@ Recopilador e historial semanal estilo SteamDB para las **Flash Sales** de [Phil
 - `scripts/scrape.php`: Scraper que recorre todas las páginas de `/en/flash-sales` y actualiza `data/flash_sales.json` y `data/db.js`.
 - `scripts/update.ps1`: Script PowerShell para actualizar manualmente los datos.
 - `scripts/register_tuesday_task.ps1`: Registra una tarea programada en Windows para ejecutar la actualización automáticamente todos los martes.
-- `.github/workflows/weekly-scrape.yml`: Publica la web en GitHub Pages y actualiza los datos cada martes.
+- `.github/workflows/weekly-scrape.yml`: Workflow opcional si decides subir el proyecto a GitHub Pages para que se actualice solo cada martes en la nube.
 
 ## Uso rápido
 
@@ -29,19 +29,3 @@ Recopilador e historial semanal estilo SteamDB para las **Flash Sales** de [Phil
    ```powershell
    .\scripts\register_tuesday_task.ps1
    ```
-
-## Publicar gratis con GitHub Pages
-
-1. Crea un repositorio público en GitHub llamado `philibert-flash-db` y deja que GitHub lo cree vacío (sin README ni archivos iniciales).
-2. En PowerShell, desde esta carpeta, ejecuta estos comandos sustituyendo `TU_USUARIO` por tu nombre de usuario de GitHub:
-   ```powershell
-   git init -b main
-   git add .
-   git commit -m "Publicar PhilibertDB"
-   git remote add origin https://github.com/TU_USUARIO/philibert-flash-db.git
-   git push -u origin main
-   ```
-3. En GitHub, abre **Settings → Pages** y selecciona **GitHub Actions** como origen de publicación.
-4. Abre **Actions → Weekly Philibert Flash Sales Scrape**, pulsa **Run workflow** y espera a que terminen los trabajos de scrape y publicación. La URL aparecerá en **Settings → Pages**.
-
-El workflow también se ejecuta al subir cambios a `main` y cada martes a las 11:30 UTC. En esa ejecución semanal actualiza el historial y vuelve a publicar la web. GitHub Actions debe estar habilitado para el repositorio.
