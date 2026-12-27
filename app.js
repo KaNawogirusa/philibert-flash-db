@@ -3,24 +3,50 @@
 
   const STORAGE_WISH = "philibertdb_wishlist";
   const STORAGE_EXCL = "philibertdb_excluded";
-  const STORAGE_SYNC = "philibertdb_sync_cfg";
-  const GIST_FILENAME = "philibertdb-lists.json";
+  const STORAGE_USER = "philibertdb_user_session";
+  const SUPABASE_URL = "https://phdhkfosthobjludbakb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gkm0aAtrEAzZCjvXdkoIFA_qaIAOVEF";
 
-  function loadSyncCfg() {
+  function loadUserSession() {
     try {
-      const raw = localStorage.getItem(STORAGE_SYNC);
+      const raw = localStorage.getItem(STORAGE_USER);
       const parsed = raw ? JSON.parse(raw) : null;
-      return parsed && parsed.token && parsed.gistId ? parsed : null;
+      return parsed && parsed.username && parsed.passHash ? parsed : null;
     } catch (e) {
       return null;
     }
   }
 
-  function saveSyncCfg(cfg) {
+  function saveUserSession(sess) {
     try {
-      if (cfg) localStorage.setItem(STORAGE_SYNC, JSON.stringify(cfg));
-      else localStorage.removeItem(STORAGE_SYNC);
+      if (sess) localStorage.setItem(STORAGE_USER, JSON.stringify(sess));
+      else localStorage.removeItem(STORAGE_USER);
     } catch (e) {}
+  }
+
+  async function hashCredentials(username, password) {
+    const input = `${username.trim().toLowerCase()}:${password}`;
+    const data = new TextEncoder().encode(input);
+    const buf = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  async function supabaseRpc(fnName, body) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`Error del servidor (${res.status}): ${txt}`);
+    }
+    return await res.json();
   }
 
   function loadIdSet(key) {
@@ -54,7 +80,7 @@
     showExcluded: false,
     wishlist: loadIdSet(STORAGE_WISH),
     excluded: loadIdSet(STORAGE_EXCL),
-    syncCfg: loadSyncCfg(),
+    userSession: loadUserSession(),
     modalPid: null,
     sortKey: "discountPct",
     sortDir: "desc",
@@ -67,11 +93,14 @@
     syncBtnLabel: document.getElementById("sync-btn-label"),
     syncModal: document.getElementById("sync-modal"),
     syncModalClose: document.getElementById("sync-modal-close"),
-    syncTokenInput: document.getElementById("sync-token-input"),
-    syncGistInput: document.getElementById("sync-gist-input"),
-    syncConnectBtn: document.getElementById("sync-connect-btn"),
+    authLoggedOutBox: document.getElementById("auth-logged-out-box"),
+    authLoggedInBox: document.getElementById("auth-logged-in-box"),
+    authUsername: document.getElementById("auth-username"),
+    authPassword: document.getElementById("auth-password"),
+    authLoginBtn: document.getElementById("auth-login-btn"),
+    authRegisterBtn: document.getElementById("auth-register-btn"),
+    authCurrentUser: document.getElementById("auth-current-user"),
     syncNowBtn: document.getElementById("sync-now-btn"),
-    syncCopyDeviceLinkBtn: document.getElementById("sync-copy-device-link-btn"),
     syncDisconnectBtn: document.getElementById("sync-disconnect-btn"),
     syncStatusMsg: document.getElementById("sync-status-msg"),
     syncCopySnapshotBtn: document.getElementById("sync-copy-snapshot-btn"),
@@ -209,17 +238,15 @@
     pushCloudLists();
   }
 
-  // --- Optional Cloud & Link Sync ---
+  // --- Optional Supabase Account & Link Sync ---
   function updateSyncUI() {
-    const connected = Boolean(state.syncCfg);
-    els.syncOpenBtn.classList.toggle("sync-connected", connected);
-    els.syncBtnLabel.textContent = connected ? "☁️ Sincronizado" : "☁️ Sincronizar";
-    els.syncNowBtn.hidden = !connected;
-    els.syncCopyDeviceLinkBtn.hidden = !connected;
-    els.syncDisconnectBtn.hidden = !connected;
-    if (connected) {
-      els.syncTokenInput.value = state.syncCfg.token;
-      els.syncGistInput.value = state.syncCfg.gistId;
+    const loggedIn = Boolean(state.userSession);
+    els.syncOpenBtn.classList.toggle("sync-connected", loggedIn);
+    els.syncBtnLabel.textContent = loggedIn ? `👤 ${state.userSession.username}` : "👤 Cuenta";
+    els.authLoggedOutBox.hidden = loggedIn;
+    els.authLoggedInBox.hidden = !loggedIn;
+    if (loggedIn) {
+      els.authCurrentUser.textContent = state.userSession.username;
     }
   }
 
@@ -229,111 +256,95 @@
   }
 
   async function pushCloudLists() {
-    if (!state.syncCfg) return;
-    const payload = {
-      files: {
-        [GIST_FILENAME]: {
-          content: JSON.stringify(
-            {
-              wishlist: Array.from(state.wishlist),
-              excluded: Array.from(state.excluded),
-              updatedAt: new Date().toISOString(),
-            },
-            null,
-            2
-          ),
-        },
-      },
-    };
+    if (!state.userSession) return;
     try {
-      await fetch(`https://api.github.com/gists/${encodeURIComponent(state.syncCfg.gistId)}`, {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${state.syncCfg.token}`,
-          Accept: "application/vnd.github+json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
+      await supabaseRpc("philibert_save_lists", {
+        p_username: state.userSession.username,
+        p_pass_hash: state.userSession.passHash,
+        p_wishlist: Array.from(state.wishlist),
+        p_excluded: Array.from(state.excluded),
       });
     } catch (e) {
-      console.warn("Cloud sync push failed:", e);
+      console.warn("Supabase save failed:", e);
     }
+  }
+
+  function applyRemoteLists(data, mergeLocal) {
+    const remoteWish = Array.isArray(data.wishlist) ? data.wishlist.map(String) : [];
+    const remoteExcl = Array.isArray(data.excluded) ? data.excluded.map(String) : [];
+    if (mergeLocal) {
+      remoteWish.forEach((id) => state.wishlist.add(id));
+      remoteExcl.forEach((id) => {
+        if (!state.wishlist.has(id)) state.excluded.add(id);
+      });
+    } else {
+      state.wishlist = new Set(remoteWish);
+      state.excluded = new Set(remoteExcl);
+    }
+    saveIdSet(STORAGE_WISH, state.wishlist);
+    saveIdSet(STORAGE_EXCL, state.excluded);
+    updatePrefCounters();
+    renderActiveView();
   }
 
   async function pullCloudLists(mergeLocal) {
-    if (!state.syncCfg) return false;
-    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(state.syncCfg.gistId)}?t=${Date.now()}`, {
-      headers: {
-        Authorization: `Bearer ${state.syncCfg.token}`,
-        Accept: "application/vnd.github+json",
-      },
+    if (!state.userSession) return false;
+    const res = await supabaseRpc("philibert_login", {
+      p_username: state.userSession.username,
+      p_pass_hash: state.userSession.passHash,
     });
-    if (!res.ok) throw new Error(`Error GitHub (${res.status}). Verifica el token o el código de perfil.`);
-    const gist = await res.json();
-    const file = gist.files && gist.files[GIST_FILENAME];
-    if (file && file.content) {
-      const data = JSON.parse(file.content);
-      const remoteWish = Array.isArray(data.wishlist) ? data.wishlist.map(String) : [];
-      const remoteExcl = Array.isArray(data.excluded) ? data.excluded.map(String) : [];
-      if (mergeLocal) {
-        remoteWish.forEach((id) => state.wishlist.add(id));
-        remoteExcl.forEach((id) => {
-          if (!state.wishlist.has(id)) state.excluded.add(id);
-        });
-      } else {
-        state.wishlist = new Set(remoteWish);
-        state.excluded = new Set(remoteExcl);
-      }
-      saveIdSet(STORAGE_WISH, state.wishlist);
-      saveIdSet(STORAGE_EXCL, state.excluded);
-      updatePrefCounters();
-      renderActiveView();
+    if (!res || !res.ok) {
+      throw new Error((res && res.error) || "No se pudo sincronizar.");
     }
+    applyRemoteLists(res, mergeLocal);
     return true;
   }
 
-  async function connectCloudSync() {
-    const token = els.syncTokenInput.value.trim();
-    let gistId = els.syncGistInput.value.trim();
-    if (!token) {
-      setSyncStatus("Pega tu token de GitHub con permiso 'gist'.", true);
+  async function handleAuth(mode) {
+    const username = els.authUsername.value.trim().toLowerCase();
+    const password = els.authPassword.value;
+    if (username.length < 3 || /\s/.test(username)) {
+      setSyncStatus("El usuario debe tener al menos 3 caracteres y sin espacios.", true);
       return;
     }
-    setSyncStatus("Conectando...", false);
+    if (password.length < 4) {
+      setSyncStatus("La contraseña debe tener al menos 4 caracteres.", true);
+      return;
+    }
+    setSyncStatus(mode === "register" ? "Creando usuario..." : "Iniciando sesión...", false);
     try {
-      if (!gistId) {
-        const res = await fetch("https://api.github.com/gists", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/vnd.github+json",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            description: "PhilibertDB - Deseados y Excluidos",
-            public: false,
-            files: {
-              [GIST_FILENAME]: {
-                content: JSON.stringify({
-                  wishlist: Array.from(state.wishlist),
-                  excluded: Array.from(state.excluded),
-                  updatedAt: new Date().toISOString(),
-                }),
-              },
-            },
-          }),
-        });
-        if (!res.ok) throw new Error(`No se pudo crear el perfil (HTTP ${res.status}). Revisa el token.`);
-        const created = await res.json();
-        gistId = created.id;
+      const passHash = await hashCredentials(username, password);
+      const res =
+        mode === "register"
+          ? await supabaseRpc("philibert_register", {
+              p_username: username,
+              p_pass_hash: passHash,
+              p_wishlist: Array.from(state.wishlist),
+              p_excluded: Array.from(state.excluded),
+            })
+          : await supabaseRpc("philibert_login", {
+              p_username: username,
+              p_pass_hash: passHash,
+            });
+
+      if (!res || !res.ok) {
+        setSyncStatus((res && res.error) || "Error al autenticar.", true);
+        return;
       }
 
-      state.syncCfg = { token, gistId };
-      saveSyncCfg(state.syncCfg);
-      await pullCloudLists(true);
-      await pushCloudLists();
+      state.userSession = { username: res.username || username, passHash };
+      saveUserSession(state.userSession);
+      if (mode === "login") {
+        applyRemoteLists(res, false);
+      }
+      els.authPassword.value = "";
       updateSyncUI();
-      setSyncStatus(`¡Listo! Perfil conectado (${gistId.slice(0, 8)}...).`, false);
+      setSyncStatus(
+        mode === "register"
+          ? `¡Usuario '${username}' creado! Tus listas ya están sincronizadas.`
+          : `¡Bienvenido, ${username}! Listas sincronizadas.`,
+        false
+      );
     } catch (err) {
       setSyncStatus(err.message, true);
     }
@@ -341,17 +352,7 @@
 
   function handleUrlSyncHash() {
     const hash = location.hash || "";
-    if (hash.startsWith("#link=")) {
-      try {
-        const raw = atob(decodeURIComponent(hash.slice(6)));
-        const cfg = JSON.parse(raw);
-        if (cfg.token && cfg.gistId) {
-          state.syncCfg = { token: cfg.token, gistId: cfg.gistId };
-          saveSyncCfg(state.syncCfg);
-          history.replaceState(null, "", location.pathname + location.search);
-        }
-      } catch (e) {}
-    } else if (hash.startsWith("#lists=")) {
+    if (hash.startsWith("#lists=")) {
       try {
         const raw = atob(decodeURIComponent(hash.slice(7)));
         const data = JSON.parse(raw);
@@ -1116,31 +1117,22 @@
       if (e.target === els.syncModal) els.syncModal.hidden = true;
     });
 
-    els.syncConnectBtn.addEventListener("click", connectCloudSync);
+    els.authLoginBtn.addEventListener("click", () => handleAuth("login"));
+    els.authRegisterBtn.addEventListener("click", () => handleAuth("register"));
     els.syncNowBtn.addEventListener("click", async () => {
       setSyncStatus("Sincronizando...", false);
       try {
-        await pullCloudLists(true);
-        await pushCloudLists();
-        setSyncStatus("Sincronizado correctamente.", false);
+        await pullCloudLists(false);
+        setSyncStatus("Listas actualizadas desde la nube.", false);
       } catch (err) {
         setSyncStatus(err.message, true);
       }
     });
-    els.syncCopyDeviceLinkBtn.addEventListener("click", async () => {
-      if (!state.syncCfg) return;
-      const code = encodeURIComponent(btoa(JSON.stringify(state.syncCfg)));
-      const url = `${location.origin}${location.pathname}#link=${code}`;
-      await navigator.clipboard.writeText(url);
-      setSyncStatus("Enlace copiado. Ábrelo en tu celular para vincularlo en 1 toque.", false);
-    });
     els.syncDisconnectBtn.addEventListener("click", () => {
-      state.syncCfg = null;
-      saveSyncCfg(null);
-      els.syncTokenInput.value = "";
-      els.syncGistInput.value = "";
+      state.userSession = null;
+      saveUserSession(null);
       updateSyncUI();
-      setSyncStatus("Desconectado. Seguirá guardándose solo localmente.", false);
+      setSyncStatus("Sesión cerrada. Tus listas siguen guardadas localmente.", false);
     });
 
     els.syncCopySnapshotBtn.addEventListener("click", async () => {
@@ -1192,7 +1184,7 @@
       updateKPIs();
       bindEvents();
       renderActiveView();
-      if (state.syncCfg) {
+      if (state.userSession) {
         pullCloudLists(false).catch(() => {});
       }
     } catch (err) {

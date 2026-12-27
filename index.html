@@ -33,8 +33,8 @@
           <span class="meta-label">Actualizado</span>
           <span class="meta-value" id="last-updated">--</span>
         </div>
-        <button class="btn btn-secondary" id="sync-open-btn" title="Sincronizar deseados y excluidos entre dispositivos (opcional)">
-          <span id="sync-btn-label">☁️ Sincronizar</span>
+        <button class="btn btn-secondary" id="sync-open-btn" title="Iniciar sesión o sincronizar listas (opcional)">
+          <span id="sync-btn-label">👤 Cuenta</span>
         </button>
         <button class="btn btn-secondary" id="export-csv-btn" title="Exportar historial a CSV">
           Exportar CSV
@@ -294,44 +294,50 @@
     </div>
   </div>
 
-  <!-- Sync / Profile Modal (Optional) -->
+  <!-- Account / Sync Modal (Optional) -->
   <div class="modal-backdrop" id="sync-modal" hidden>
     <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
       <button class="modal-close" id="sync-modal-close" aria-label="Cerrar">&times;</button>
-      <h2 id="sync-modal-title" style="margin:0 0 6px;font-size:19px;">☁️ Sincronizar listas (Opcional)</h2>
+      <h2 id="sync-modal-title" style="margin:0 0 6px;font-size:19px;">👤 Cuenta de usuario (Opcional)</h2>
       <p style="margin:0 0 16px;color:var(--text-muted);font-size:13px;">
-        No es obligatorio tener usuario. Tus <strong>Deseados</strong> y <strong>Excluidos</strong> siempre se guardan en este dispositivo, y si quieres pasarlos entre la compu y el celular puedes usar cualquiera de estas dos opciones:
+        No es obligatorio crear cuenta. Si creas un usuario simple, tus <strong>Deseados</strong> y <strong>Excluidos</strong> se guardan en la nube y se sincronizan entre tu compu y tu celular.
       </p>
 
-      <div class="sync-box">
-        <h3 style="margin:0 0 6px;font-size:14px;">1. Sincronización automática (PC ↔ Celular)</h3>
-        <p style="margin:0 0 10px;color:var(--text-muted);font-size:12px;">
-          Usa un Gist privado de tu cuenta de GitHub. Crea un token con solo el permiso <code>gist</code> aquí:
-          <a class="ext-link" href="https://github.com/settings/tokens/new?scopes=gist&description=PhilibertDB+Sync" target="_blank" rel="noopener noreferrer">Crear token en GitHub ↗</a>
-        </p>
+      <div class="sync-box" id="auth-logged-out-box">
+        <h3 style="margin:0 0 10px;font-size:14px;">Iniciar sesión o crear usuario</h3>
         <div class="sync-fields">
           <label class="sync-field">
-            <span>Token de GitHub (permiso <code>gist</code>):</span>
-            <input type="password" id="sync-token-input" placeholder="ghp_..." autocomplete="off" />
+            <span>Usuario (sin espacios, mín. 3 letras):</span>
+            <input type="text" id="auth-username" placeholder="ej. juanperez" autocomplete="username" />
           </label>
           <label class="sync-field">
-            <span>Código de perfil (Gist ID — déjalo vacío para crear uno nuevo):</span>
-            <input type="text" id="sync-gist-input" placeholder="Se genera automáticamente al conectar" autocomplete="off" />
+            <span>Contraseña / PIN (mín. 4 caracteres):</span>
+            <input type="password" id="auth-password" placeholder="••••" autocomplete="current-password" />
           </label>
         </div>
         <div class="sync-actions">
-          <button class="btn btn-primary btn-sm" id="sync-connect-btn" type="button">Conectar y Sincronizar</button>
-          <button class="btn btn-secondary btn-sm" id="sync-now-btn" type="button" hidden>Sincronizar ahora</button>
-          <button class="btn btn-secondary btn-sm" id="sync-copy-device-link-btn" type="button" hidden>Copiar enlace para el celular</button>
-          <button class="btn btn-secondary btn-sm" id="sync-disconnect-btn" type="button" hidden>Desconectar</button>
+          <button class="btn btn-primary btn-sm" id="auth-login-btn" type="button">Iniciar sesión</button>
+          <button class="btn btn-secondary btn-sm" id="auth-register-btn" type="button">Crear usuario nuevo</button>
         </div>
-        <p id="sync-status-msg" class="sync-status"></p>
       </div>
 
+      <div class="sync-box" id="auth-logged-in-box" hidden>
+        <h3 style="margin:0 0 6px;font-size:14px;">Sesión iniciada</h3>
+        <p style="margin:0 0 12px;color:var(--text-muted);font-size:13px;">
+          Conectado como <strong id="auth-current-user" style="color:var(--steam-green-fg)">--</strong>. Tus cambios se guardan automáticamente en la nube.
+        </p>
+        <div class="sync-actions">
+          <button class="btn btn-primary btn-sm" id="sync-now-btn" type="button">Sincronizar ahora</button>
+          <button class="btn btn-secondary btn-sm" id="sync-disconnect-btn" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <p id="sync-status-msg" class="sync-status"></p>
+
       <div class="sync-box" style="margin-top:14px;">
-        <h3 style="margin:0 0 6px;font-size:14px;">2. Sin cuenta (Enlace rápido o archivo)</h3>
+        <h3 style="margin:0 0 6px;font-size:14px;">Sin usuario (Enlace rápido o respaldo)</h3>
         <p style="margin:0 0 10px;color:var(--text-muted);font-size:12px;">
-          Copia un enlace con tu lista actual para abrirlo en el celular, o exporta un respaldo.
+          También puedes copiar un enlace con tu lista actual para abrirlo en el celular, o exportar un archivo JSON.
         </p>
         <div class="sync-actions">
           <button class="btn btn-secondary btn-sm" id="sync-copy-snapshot-btn" type="button">🔗 Copiar enlace con mis listas</button>
