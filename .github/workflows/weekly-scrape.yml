@@ -2,12 +2,16 @@ name: Weekly Philibert Flash Sales Scrape
 
 on:
   schedule:
-    # Runs every Tuesday at 11:30 UTC (12:30 CET / 13:30 CEST)
-    - cron: '30 11 * * 2'
+    # Retry hourly on Tuesdays in case GitHub delays or skips a scheduled run.
+    - cron: '30 11,12,13,14 * * 2'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: weekly-flash-sales-scrape
+  cancel-in-progress: false
 
 jobs:
   scrape:
