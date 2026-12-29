@@ -107,6 +107,9 @@
     syncExportJsonBtn: document.getElementById("sync-export-json-btn"),
     syncImportFile: document.getElementById("sync-import-file"),
     exportCsvBtn: document.getElementById("export-csv-btn"),
+    wishlistOpenBtn: document.getElementById("wishlist-open-btn"),
+    wishlistBrowseBtn: document.getElementById("wishlist-browse-btn"),
+    wishlistOpenCount: document.getElementById("wishlist-open-count"),
     kpiWeekGames: document.getElementById("kpi-week-games"),
     kpiWeekId: document.getElementById("kpi-week-id"),
     kpiMaxDiscount: document.getElementById("kpi-max-discount"),
@@ -130,7 +133,10 @@
     chipWishlistCount: document.getElementById("chip-wishlist-count"),
     chipExcludedCount: document.getElementById("chip-excluded-count"),
     wishlistCount: document.getElementById("wishlist-count"),
-    wishlistTbody: document.getElementById("wishlist-tbody"),
+    wishlistTotalCount: document.getElementById("wishlist-total-count"),
+    wishlistLiveCount: document.getElementById("wishlist-live-count"),
+    wishlistEmpty: document.getElementById("wishlist-empty"),
+    wishlistGrid: document.getElementById("wishlist-grid"),
     weeklyCount: document.getElementById("weekly-count"),
     weeklyTableWrap: document.getElementById("weekly-table-wrap"),
     weeklyTbody: document.getElementById("weekly-tbody"),
@@ -211,6 +217,7 @@
     els.tabWishlistCount.textContent = state.wishlist.size;
     els.chipWishlistCount.textContent = state.wishlist.size;
     els.chipExcludedCount.textContent = state.excluded.size;
+    els.wishlistOpenCount.textContent = state.wishlist.size;
   }
 
   function toggleWishlist(pid) {
@@ -735,55 +742,74 @@
       .map((pid) => (state.db.games || {})[pid])
       .filter(Boolean);
 
-    els.wishlistCount.textContent = `${wishedGames.length} ${wishedGames.length === 1 ? "juego" : "juegos"} en tu lista de deseados`;
+    const wishRows = wishedGames.map((game) => {
+      const history = (game.history || []).slice().sort((a, b) => a.weekId.localeCompare(b.weekId));
+      const latest = history[history.length - 1] || {};
+      return { game, history, latest, isActiveNow: latest.weekId === currentWeekId };
+    });
+    const activeCount = wishRows.filter((item) => item.isActiveNow).length;
+
+    els.wishlistCount.textContent = `${wishedGames.length} ${wishedGames.length === 1 ? "juego guardado" : "juegos guardados"}`;
+    els.wishlistTotalCount.textContent = wishedGames.length;
+    els.wishlistLiveCount.textContent = activeCount;
+    els.wishlistEmpty.hidden = wishedGames.length > 0;
+    els.wishlistGrid.hidden = wishedGames.length === 0;
 
     if (wishedGames.length === 0) {
-      els.wishlistTbody.innerHTML =
-        '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:28px;">Todavía no agregaste juegos a deseados. Haz clic en ☆ en cualquier juego.</td></tr>';
+      els.wishlistGrid.innerHTML = "";
       return;
     }
 
-    wishedGames.sort((a, b) => {
-      const aActive = (a.history || []).some((h) => h.weekId === currentWeekId) ? 1 : 0;
-      const bActive = (b.history || []).some((h) => h.weekId === currentWeekId) ? 1 : 0;
-      return bActive - aActive || b.bestDiscountPct - a.bestDiscountPct;
+    wishRows.sort((a, b) => {
+      return Number(b.isActiveNow) - Number(a.isActiveNow) ||
+        (b.isActiveNow ? b.latest.discountPct - a.latest.discountPct : 0) ||
+        a.game.name.localeCompare(b.game.name, "es");
     });
 
-    els.wishlistTbody.innerHTML = wishedGames
-      .map((g) => {
-        const hist = (g.history || []).slice().sort((a, b) => a.weekId.localeCompare(b.weekId));
-        const latest = hist[hist.length - 1] || {};
-        const isActiveNow = latest.weekId === currentWeekId;
+    els.wishlistGrid.innerHTML = wishRows
+      .map(({ game, history, latest, isActiveNow }, index) => {
+        const appearanceLabel = `${history.length} ${history.length === 1 ? "aparición" : "apariciones"}`;
+        const latestWeekLabel = latest.weekId ? `Última vez · ${latest.weekId}` : "Sin historial de ofertas";
+        const originalPrice = Number(latest.originalPrice);
+        const hasOldPrice = Number.isFinite(originalPrice) && originalPrice > Number(latest.price);
         return `
-          <tr data-pid="${escapeHtml(g.id)}">
-            <td class="col-img">
-              <img class="thumb" src="${escapeHtml(g.image)}" alt="" loading="lazy" />
-            </td>
-            <td>
-              <div class="game-title-cell">
-                <span class="game-name">${escapeHtml(g.name)}</span>
+          <article class="wishlist-card ${isActiveNow ? "is-live" : ""}" data-pid="${escapeHtml(game.id)}" style="--wish-index:${Math.min(index, 8)}">
+            <div class="wishlist-card-art">
+              <img src="${escapeHtml(game.image || "")}" alt="${escapeHtml(game.name)}" loading="lazy" />
+              <span class="wishlist-card-status ${isActiveNow ? "status-live" : "status-waiting"}">
+                <span class="wishlist-status-dot"></span>${isActiveNow ? "En oferta ahora" : "En la mira"}
+              </span>
+              <button class="wishlist-remove" data-action="wish" data-pid="${escapeHtml(game.id)}" title="Quitar ${escapeHtml(game.name)} de deseados" aria-label="Quitar ${escapeHtml(game.name)} de deseados" type="button">×</button>
+              ${isActiveNow
+                ? `<span class="disc-badge wishlist-card-discount ${discountClass(latest.discountPct || 0)}">-${latest.discountPct || 0}%</span>`
+                : `<span class="wishlist-card-latest">${escapeHtml(latest.weekId || "SIN HISTORIAL")}</span>`}
+            </div>
+            <div class="wishlist-card-body">
+              <div class="wishlist-card-maker">${escapeHtml(game.brand || "Editorial desconocida")}</div>
+              <h3 class="wishlist-card-title" title="${escapeHtml(game.name)}">${escapeHtml(game.name)}</h3>
+              <div class="wishlist-card-language">
+                <span class="lang-badge">${escapeHtml(formatLanguage(game.language))}</span>
+                <span>${escapeHtml(appearanceLabel)}</span>
               </div>
-            </td>
-            <td>${escapeHtml(g.brand || "—")}</td>
-            <td><span class="lang-badge">${escapeHtml(formatLanguage(g.language))}</span></td>
-            <td>${
-              isActiveNow
-                ? '<span class="tag tag-low">En Flash Sale ahora</span>'
-                : `<span class="tag tag-oos">Última vez: ${escapeHtml(latest.weekId || "—")}</span>`
-            }</td>
-            <td class="num"><span class="price-now">${formatEur(latest.price)}</span></td>
-            <td class="num"><span class="disc-badge ${discountClass(latest.discountPct || 0)}">-${latest.discountPct || 0}%</span></td>
-            <td class="num"><span class="disc-badge ${discountClass(g.bestDiscountPct)}">-${g.bestDiscountPct}%</span></td>
-            <td class="col-prefs">
-              <button class="pref-btn wished" data-action="wish" data-pid="${escapeHtml(g.id)}" title="Quitar de deseados" type="button">★</button>
-            </td>
-            <td class="col-link">
-              <div class="store-links">
-                <a class="ext-btn ext-btn-philibert" href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Philibert ↗</a>
-                <a class="ext-btn ext-btn-bgg" href="${escapeHtml(bggSearchUrl(g.name))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">BGG ↗</a>
+              <div class="wishlist-card-metrics">
+                <div class="wishlist-price-block">
+                  <span class="wishlist-metric-label">${isActiveNow ? "PRECIO ACTUAL" : "ÚLTIMO PRECIO"}</span>
+                  <strong>${formatEur(latest.price)}</strong>
+                  ${hasOldPrice ? `<span class="price-old">${formatEur(latest.originalPrice)}</span>` : ""}
+                </div>
+                <div class="wishlist-record-block">
+                  <span class="wishlist-metric-label">MEJOR REBAJA</span>
+                  <span class="disc-badge ${discountClass(game.bestDiscountPct || 0)}">-${game.bestDiscountPct || 0}%</span>
+                </div>
               </div>
-            </td>
-          </tr>
+              <div class="wishlist-card-last-seen">${escapeHtml(latestWeekLabel)}</div>
+              <div class="wishlist-card-actions">
+                <button class="btn btn-wishlist-details" data-action="details" data-pid="${escapeHtml(game.id)}" type="button">Ver historial <span aria-hidden="true">↗</span></button>
+                <a class="ext-btn ext-btn-philibert" href="${escapeHtml(game.url || "#")}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Philibert</a>
+                <a class="ext-btn ext-btn-bgg" href="${escapeHtml(bggSearchUrl(game.name))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">BGG</a>
+              </div>
+            </div>
+          </article>
         `;
       })
       .join("");
@@ -963,15 +989,23 @@
     if (state.activeTab === "archive") renderArchive();
   }
 
+  function activateTab(tabId) {
+    state.activeTab = tabId;
+    els.tabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.tab === tabId));
+    els.tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.tab === tabId)));
+    els.panels.forEach((panel) => panel.classList.toggle("active", panel.id === `panel-${tabId}`));
+    renderActiveView();
+  }
+
   function bindEvents() {
     els.tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        state.activeTab = tab.dataset.tab;
-        els.tabs.forEach((t) => t.classList.toggle("active", t === tab));
-        els.panels.forEach((p) => p.classList.toggle("active", p.id === `panel-${state.activeTab}`));
-        renderActiveView();
+        activateTab(tab.dataset.tab);
       });
     });
+
+    els.wishlistOpenBtn.addEventListener("click", () => activateTab("wishlist"));
+    els.wishlistBrowseBtn.addEventListener("click", () => activateTab("weekly"));
 
     els.viewBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1071,15 +1105,14 @@
       if (card) openGameModal(card.dataset.pid);
     });
 
-    els.wishlistTbody.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-action='wish']");
+    els.wishlistGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
       if (btn) {
         e.stopPropagation();
-        toggleWishlist(btn.dataset.pid);
+        if (btn.dataset.action === "wish") toggleWishlist(btn.dataset.pid);
+        if (btn.dataset.action === "details") openGameModal(btn.dataset.pid);
         return;
       }
-      const tr = e.target.closest("tr[data-pid]");
-      if (tr) openGameModal(tr.dataset.pid);
     });
 
     els.modalWishBtn.addEventListener("click", () => {
@@ -1099,11 +1132,8 @@
       if (!card) return;
       state.selectedWeekId = card.dataset.week;
       els.weekSelect.value = state.selectedWeekId;
-      state.activeTab = "weekly";
-      els.tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === "weekly"));
-      els.panels.forEach((p) => p.classList.toggle("active", p.id === "panel-weekly"));
       updateKPIs();
-      renderActiveView();
+      activateTab("weekly");
     });
 
     els.modalClose.addEventListener("click", () => (els.modal.hidden = true));

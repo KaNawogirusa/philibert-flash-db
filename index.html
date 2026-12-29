@@ -36,6 +36,11 @@
         <button class="btn btn-secondary" id="sync-open-btn" title="Iniciar sesión o sincronizar listas (opcional)">
           <span id="sync-btn-label">👤 Cuenta</span>
         </button>
+        <button class="btn btn-wishlist-link" id="wishlist-open-btn" title="Abrir mis juegos deseados" type="button">
+          <span aria-hidden="true">☆</span>
+          <span>Mis deseados</span>
+          <span class="wishlist-open-count" id="wishlist-open-count">0</span>
+        </button>
         <button class="btn btn-secondary" id="export-csv-btn" title="Exportar historial a CSV">
           Exportar CSV
         </button>
@@ -177,29 +182,35 @@
 
     <!-- Tab 2: Wishlist -->
     <section class="tab-panel" id="panel-wishlist">
-      <div class="table-info-bar">
-        <span id="wishlist-count">0 juegos en tu lista de deseados</span>
-        <span class="hint">Se guarda localmente en tu navegador (localStorage)</span>
+      <header class="wishlist-hero">
+        <div class="wishlist-hero-copy">
+          <span class="wishlist-eyebrow">COLECCIÓN PERSONAL</span>
+          <h2>Mis deseados</h2>
+          <p>La próxima partida que vale la pena, reunida en un solo lugar.</p>
+        </div>
+        <div class="wishlist-hero-stats" aria-label="Resumen de deseados">
+          <div class="wishlist-hero-stat">
+            <strong id="wishlist-total-count">0</strong>
+            <span>JUEGOS</span>
+          </div>
+          <div class="wishlist-hero-stat wishlist-hero-stat-live">
+            <strong id="wishlist-live-count">0</strong>
+            <span>EN OFERTA</span>
+          </div>
+        </div>
+      </header>
+      <div class="wishlist-section-head">
+        <span id="wishlist-count">0 juegos guardados</span>
+        <span class="wishlist-section-mark">✦ LISTA DE JUEGO</span>
       </div>
-      <div class="table-wrap">
-        <table class="db-table" id="wishlist-table">
-          <thead>
-            <tr>
-              <th class="col-img">Juego</th>
-              <th></th>
-              <th>Editorial</th>
-              <th>Idioma</th>
-              <th>Estado actual</th>
-              <th class="num">Último precio</th>
-              <th class="num">Último %</th>
-              <th class="num">Mejor Hist.</th>
-              <th class="col-prefs">Quitar</th>
-              <th class="col-link">Tienda</th>
-            </tr>
-          </thead>
-          <tbody id="wishlist-tbody"></tbody>
-        </table>
+      <div class="wishlist-empty" id="wishlist-empty" hidden>
+        <span class="wishlist-empty-mark" aria-hidden="true">☆</span>
+        <p class="wishlist-eyebrow">ESPACIO RESERVADO</p>
+        <h3>Tu próxima gran partida empieza aquí</h3>
+        <p>Guardá un juego desde las ofertas para tenerlo a mano.</p>
+        <button class="btn btn-wishlist-link" id="wishlist-browse-btn" type="button">Explorar ofertas <span aria-hidden="true">↗</span></button>
       </div>
+      <div class="wishlist-grid" id="wishlist-grid"></div>
     </section>
 
     <!-- Tab 3: Weekly Matrix (Games x Tuesdays) -->
