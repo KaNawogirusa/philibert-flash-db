@@ -23,7 +23,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-          extensions: dom, libxml, json
+          extensions: curl, dom, libxml, json
 
       - name: Run scraper
         run: php scripts/scrape.php

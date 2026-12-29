@@ -185,8 +185,16 @@
     return "https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=" + encodeURIComponent(clean || name || "");
   }
 
+  function splitLanguages(language) {
+    return String(language || "")
+      .split(/[,;|]/)
+      .map((item) => item.trim())
+      .filter((item) => item && item !== "N/A" && !/^\.{3}$/.test(item));
+  }
+
   function formatLanguage(lang) {
-    if (!lang || lang === "N/A") return "—";
+    const languages = splitLanguages(lang);
+    if (languages.length === 0) return "—";
     const map = {
       "French": "🇫🇷 Francés",
       "English": "🇬🇧 Inglés",
@@ -195,9 +203,8 @@
       "Italian": "🇮🇹 Italiano",
       "Multilingual": "🌐 Multi",
       "Language independent": "🌐 Sin idioma",
-      "French, English": "🇫🇷🇬🇧 FR / EN",
     };
-    return map[lang] || lang;
+    return languages.map((language) => map[language] || language).join(" / ");
   }
 
   function updatePrefCounters() {
@@ -421,7 +428,7 @@
     const langs = new Set();
     Object.values(state.db.games || {}).forEach((g) => {
       if (g.category) cats.add(g.category);
-      if (g.language && g.language !== "N/A") langs.add(g.language);
+      splitLanguages(g.language).forEach((language) => langs.add(language));
     });
     const sortedCats = Array.from(cats).sort();
     els.categorySelect.innerHTML =
@@ -493,7 +500,7 @@
       if (state.onlyWishlist && !isWished) continue;
 
       if (state.category && g.category !== state.category) continue;
-      if (state.language && g.language !== state.language) continue;
+      if (state.language && !splitLanguages(g.language).includes(state.language)) continue;
       if (rec.discountPct < state.minDiscount) continue;
       if (state.onlyInStock && !rec.inStock) continue;
       const isHistLow = rec.discountPct >= g.bestDiscountPct && rec.discountPct > 0;
@@ -664,6 +671,7 @@
       if (state.excluded.has(String(g.id))) return false;
       if (state.onlyWishlist && !state.wishlist.has(String(g.id))) return false;
       if (state.category && g.category !== state.category) return false;
+      if (state.language && !splitLanguages(g.language).includes(state.language)) return false;
       if (g.bestDiscountPct < state.minDiscount) return false;
       if (q) {
         const hay = `${g.name} ${g.brand} ${g.id}`.toLowerCase();
