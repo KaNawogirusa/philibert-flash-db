@@ -1,135 +1,161 @@
 {
-    "lastUpdated": "2026-12-29T13:28:54+00:00",
+    "lastUpdated": "2026-12-29T21:27:35+00:00",
     "currentWeekId": "2026-12-29",
     "weeks": [
         {
             "weekId": "2026-12-29",
-            "scrapedAt": "2026-12-29T13:28:54+00:00",
+            "scrapedAt": "2026-12-29T21:27:35+00:00",
             "countdownEnd": "2027-01-05 12:00:00",
             "totalGames": 250,
             "avgDiscountPct": 42,
             "maxDiscountPct": 95,
             "gameIds": [
                 159010,
+                177387,
                 146239,
-                180238,
                 183022,
-                156101,
-                162204,
-                164428,
+                181011,
+                180238,
                 135255,
-                185054,
-                161916,
+                138138,
+                156101,
                 171730,
+                164428,
+                162204,
+                184938,
+                185054,
+                181010,
+                181016,
+                132309,
+                181012,
+                140561,
+                154327,
                 124249,
+                161916,
+                181005,
+                158743,
+                124463,
+                181891,
+                93891,
+                134015,
+                132898,
                 161735,
-                184054,
+                181884,
+                181913,
                 188214,
                 180040,
-                177387,
-                140561,
+                134016,
+                134017,
+                181004,
+                181904,
+                181866,
+                133247,
+                70877,
+                146295,
+                184054,
+                180525,
                 187158,
                 147717,
-                146295,
-                161231,
-                180525,
+                177442,
+                162569,
+                152115,
+                144186,
+                181893,
+                181910,
+                181894,
                 149806,
                 179757,
                 185891,
-                181005,
-                174851,
-                49761,
-                152115,
-                144186,
-                181884,
-                181894,
-                181904,
-                181913,
-                179780,
+                119404,
+                141385,
                 128250,
-                181016,
-                181011,
+                109516,
+                133248,
+                175133,
+                181013,
+                174851,
+                24497,
+                113956,
+                49761,
+                155001,
                 152110,
+                159420,
+                179780,
+                161231,
+                124074,
+                181008,
+                115035,
                 52748,
                 138382,
                 121346,
-                181891,
-                181866,
-                70877,
+                168917,
+                181906,
+                181917,
+                181918,
+                181868,
+                93928,
+                176900,
+                146925,
+                161240,
+                185051,
                 131970,
+                166439,
                 131050,
-                138138,
-                119404,
                 143907,
-                181004,
-                158743,
+                174731,
+                135251,
+                113233,
                 144921,
-                132898,
-                113956,
-                155001,
-                159420,
+                127298,
+                35994,
+                135705,
                 109743,
                 178455,
-                181893,
+                153533,
+                181883,
                 115508,
+                180157,
+                93925,
+                93927,
                 105797,
-                145843,
-                176900,
-                161240,
+                162268,
                 176782,
                 73961,
                 171495,
                 181405,
-                166439,
-                124074,
+                167085,
                 159993,
-                132309,
-                134016,
+                154356,
                 153776,
-                133248,
+                171589,
                 174734,
-                174731,
-                175133,
-                181012,
-                135251,
+                177130,
+                181003,
                 108843,
-                113233,
-                127298,
                 19108,
                 19787,
-                24497,
+                29484,
                 29951,
-                35994,
+                48861,
                 153566,
-                135705,
-                162569,
+                160002,
                 178627,
                 178625,
                 163067,
                 178624,
                 183466,
-                181910,
-                181918,
-                180157,
                 155957,
-                93925,
-                146925,
-                133247,
-                93891,
-                162268,
+                145843,
                 173851,
                 184055,
                 176705,
                 179960,
-                167085,
                 187747,
                 187746,
                 187745,
                 187116,
                 159935,
-                134015,
                 134018,
-                134017,
                 97054,
                 63711,
                 169360,
@@ -139,17 +165,13 @@
                 121626,
                 136319,
                 136309,
-                154356,
                 85709,
                 152508,
                 83122,
                 83123,
                 83121,
-                141385,
                 74898,
                 146046,
-                109516,
-                171589,
                 121924,
                 140895,
                 101341,
@@ -157,35 +179,26 @@
                 116328,
                 174742,
                 135205,
-                177442,
                 177389,
                 177392,
                 177385,
                 177701,
                 177129,
                 177127,
-                177130,
                 177747,
-                181003,
-                181013,
                 176185,
                 180680,
                 181014,
                 176802,
-                181008,
                 181018,
-                181010,
                 181302,
                 128092,
                 111398,
-                154327,
                 109759,
                 119915,
                 138763,
                 144238,
-                29484,
                 26752,
-                48861,
                 143487,
                 161528,
                 103542,
@@ -210,22 +223,18 @@
                 138969,
                 146571,
                 138831,
-                124463,
                 121601,
                 149535,
                 99832,
                 112588,
-                160002,
                 139483,
                 7365,
                 84026,
                 134076,
-                115035,
                 141064,
                 141040,
                 138998,
                 178626,
-                153533,
                 167676,
                 178453,
                 169049,
@@ -233,21 +242,12 @@
                 176044,
                 167555,
                 168333,
-                168917,
                 120410,
                 120408,
-                181906,
-                181883,
-                181917,
-                181868,
-                93928,
-                93927,
                 93931,
                 93932,
                 152038,
                 176902,
-                184938,
-                185051,
                 177023,
                 128175,
                 168654,
@@ -1637,7 +1637,7 @@
                     "discountEur": 5,
                     "discountPct": 17,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -1786,7 +1786,7 @@
                     "discountEur": 12.25,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French, English, German"
@@ -2023,7 +2023,7 @@
                     "discountEur": 1.77,
                     "discountPct": 35,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -6468,7 +6468,7 @@
                     "discountEur": 15.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -6506,7 +6506,7 @@
                     "discountEur": 19.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -6544,7 +6544,7 @@
                     "discountEur": 19.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -6581,7 +6581,7 @@
                     "discountEur": 14.76,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -8941,7 +8941,7 @@
                     "discountEur": 2.69,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ]
         },
@@ -9650,7 +9650,7 @@
                     "discountEur": 19.12,
                     "discountPct": 80,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ]
         },
@@ -9959,7 +9959,7 @@
                     "discountEur": 24.3,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ]
         },
@@ -10986,7 +10986,7 @@
                     "discountEur": 1.47,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11014,7 +11014,7 @@
                     "discountEur": 8.77,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11042,7 +11042,7 @@
                     "discountEur": 1.69,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11070,7 +11070,7 @@
                     "discountEur": 9.49,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -11098,7 +11098,7 @@
                     "discountEur": 0.97,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11126,7 +11126,7 @@
                     "discountEur": 13.47,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11154,7 +11154,7 @@
                     "discountEur": 13.47,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11182,7 +11182,7 @@
                     "discountEur": 18.83,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11210,7 +11210,7 @@
                     "discountEur": 14.75,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11238,7 +11238,7 @@
                     "discountEur": 7.47,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11267,7 +11267,7 @@
                     "discountEur": 10.97,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -11295,7 +11295,7 @@
                     "discountEur": 4.62,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11323,7 +11323,7 @@
                     "discountEur": 1.04,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Japanese"
@@ -11352,7 +11352,7 @@
                     "discountEur": 7.99,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11380,7 +11380,7 @@
                     "discountEur": 18.75,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -11408,7 +11408,7 @@
                     "discountEur": 19.95,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11437,7 +11437,7 @@
                     "discountEur": 2.98,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -11465,7 +11465,7 @@
                     "discountEur": 0.74,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -11494,7 +11494,7 @@
                     "discountEur": 3.27,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "German, Spanish, French"
@@ -11522,7 +11522,7 @@
                     "discountEur": 1.04,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Japanese"
@@ -11550,7 +11550,7 @@
                     "discountEur": 2.1,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11578,7 +11578,7 @@
                     "discountEur": 2.02,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11606,7 +11606,7 @@
                     "discountEur": 3.25,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -11634,7 +11634,7 @@
                     "discountEur": 9.5,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Spanish, French, English, ..."
@@ -11662,7 +11662,7 @@
                     "discountEur": 26.25,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11690,7 +11690,7 @@
                     "discountEur": 5.97,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11718,7 +11718,7 @@
                     "discountEur": 7.47,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11747,7 +11747,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -11776,7 +11776,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -11805,7 +11805,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -11834,7 +11834,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -11863,7 +11863,7 @@
                     "discountEur": 2.84,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11892,7 +11892,7 @@
                     "discountEur": 20.98,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11920,7 +11920,7 @@
                     "discountEur": 7,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11948,7 +11948,7 @@
                     "discountEur": 105,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -11976,7 +11976,7 @@
                     "discountEur": 3.95,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12005,7 +12005,7 @@
                     "discountEur": 0.87,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12033,7 +12033,7 @@
                     "discountEur": 4.98,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12062,7 +12062,7 @@
                     "discountEur": 2.78,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -12091,7 +12091,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -12120,7 +12120,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -12148,7 +12148,7 @@
                     "discountEur": 9.95,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12176,7 +12176,7 @@
                     "discountEur": 3.99,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12205,7 +12205,7 @@
                     "discountEur": 2.84,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -12234,7 +12234,7 @@
                     "discountEur": 13.23,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -12262,7 +12262,7 @@
                     "discountEur": 14.89,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12290,7 +12290,7 @@
                     "discountEur": 2.37,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12318,7 +12318,7 @@
                     "discountEur": 3.25,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12346,7 +12346,7 @@
                     "discountEur": 20.47,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12375,7 +12375,7 @@
                     "discountEur": 12.48,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -12403,7 +12403,7 @@
                     "discountEur": 18.36,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12431,7 +12431,7 @@
                     "discountEur": 22.14,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12459,7 +12459,7 @@
                     "discountEur": 11.25,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12487,7 +12487,7 @@
                     "discountEur": 6.27,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12515,7 +12515,7 @@
                     "discountEur": 2.98,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12545,7 +12545,7 @@
                     "discountEur": 5.37,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12574,7 +12574,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -12604,7 +12604,7 @@
                     "discountEur": 1.85,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -12632,7 +12632,7 @@
                     "discountEur": 7.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12660,7 +12660,7 @@
                     "discountEur": 5.97,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -12688,7 +12688,7 @@
                     "discountEur": 2.67,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12718,7 +12718,7 @@
                     "discountEur": 5.44,
                     "discountPct": 55,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French, English, German"
@@ -12746,7 +12746,7 @@
                     "discountEur": 0.79,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -12774,7 +12774,7 @@
                     "discountEur": 0.55,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12802,7 +12802,7 @@
                     "discountEur": 4.9,
                     "discountPct": 35,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12830,7 +12830,7 @@
                     "discountEur": 3.74,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -12858,7 +12858,7 @@
                     "discountEur": 3.58,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12886,7 +12886,7 @@
                     "discountEur": 6.19,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -12914,7 +12914,7 @@
                     "discountEur": 5.59,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12942,7 +12942,7 @@
                     "discountEur": 22.36,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12970,7 +12970,7 @@
                     "discountEur": 22.75,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -12998,7 +12998,7 @@
                     "discountEur": 2.99,
                     "discountPct": 15,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13026,7 +13026,7 @@
                     "discountEur": 14.62,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13054,7 +13054,7 @@
                     "discountEur": 8.97,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Spanish"
@@ -13082,7 +13082,7 @@
                     "discountEur": 10.47,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -13110,7 +13110,7 @@
                     "discountEur": 3.25,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13138,7 +13138,7 @@
                     "discountEur": 14,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13167,7 +13167,7 @@
                     "discountEur": 5.75,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -13196,7 +13196,7 @@
                     "discountEur": 5.98,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -13225,7 +13225,7 @@
                     "discountEur": 22.5,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -13254,7 +13254,7 @@
                     "discountEur": 5,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13283,7 +13283,7 @@
                     "discountEur": 16.18,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13312,7 +13312,7 @@
                     "discountEur": 16.18,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13341,7 +13341,7 @@
                     "discountEur": 16.18,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13370,7 +13370,7 @@
                     "discountEur": 6.44,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13399,7 +13399,7 @@
                     "discountEur": 8.13,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13428,7 +13428,7 @@
                     "discountEur": 4.95,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13457,7 +13457,7 @@
                     "discountEur": 12.49,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -13485,7 +13485,7 @@
                     "discountEur": 19.8,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13513,7 +13513,7 @@
                     "discountEur": 3.1,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13541,7 +13541,7 @@
                     "discountEur": 2.7,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13569,7 +13569,7 @@
                     "discountEur": 9.45,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13597,7 +13597,7 @@
                     "discountEur": 3.1,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13626,7 +13626,7 @@
                     "discountEur": 6.88,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -13655,7 +13655,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -13684,7 +13684,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -13713,7 +13713,7 @@
                     "discountEur": 0.37,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -13742,7 +13742,7 @@
                     "discountEur": 6.79,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -13771,7 +13771,7 @@
                     "discountEur": 1.59,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -13799,7 +13799,7 @@
                     "discountEur": 12.47,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13827,7 +13827,7 @@
                     "discountEur": 14.62,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13855,7 +13855,7 @@
                     "discountEur": 24.75,
                     "discountPct": 55,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13883,7 +13883,7 @@
                     "discountEur": 16.19,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13910,7 +13910,7 @@
                     "discountEur": 4.47,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -13938,7 +13938,7 @@
                     "discountEur": 41.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Japanese"
@@ -13966,7 +13966,7 @@
                     "discountEur": 2.34,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -13995,7 +13995,7 @@
                     "discountEur": 1.39,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -14023,7 +14023,7 @@
                     "discountEur": 1.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English, German"
@@ -14052,7 +14052,7 @@
                     "discountEur": 19.98,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14080,7 +14080,7 @@
                     "discountEur": 62.97,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14108,7 +14108,7 @@
                     "discountEur": 8.75,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14136,7 +14136,7 @@
                     "discountEur": 17.46,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14165,7 +14165,7 @@
                     "discountEur": 20.97,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14194,7 +14194,7 @@
                     "discountEur": 7.97,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Spanish, French, English, ..."
@@ -14223,7 +14223,7 @@
                     "discountEur": 31.49,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14237,8 +14237,8 @@
                 "Funforge",
                 "D , E , F"
             ],
-            "url": "https://www.philibertnet.com/en/funforge/128189-monumental-extension-african-empires-2100001463021.html",
-            "image": "https://cdn1.philibertnet.com/589384-large_default/monumental-extension-african-empires-2100001463021.jpg",
+            "url": "https://www.philibertnet.com/en/funforge/128189-monumental-extension-african-empires-3770019647240.html",
+            "image": "https://cdn1.philibertnet.com/589384-large_default/monumental-extension-african-empires-3770019647240.jpg",
             "firstSeenWeek": "2026-12-29",
             "lastSeenWeek": "2026-12-29",
             "bestDiscountPct": 65,
@@ -14251,7 +14251,7 @@
                     "discountEur": 26.59,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14279,7 +14279,7 @@
                     "discountEur": 75.53,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14307,7 +14307,7 @@
                     "discountEur": 11.47,
                     "discountPct": 85,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14335,7 +14335,7 @@
                     "discountEur": 18.32,
                     "discountPct": 80,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14363,7 +14363,7 @@
                     "discountEur": 14.62,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14391,7 +14391,7 @@
                     "discountEur": 14.62,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14419,7 +14419,7 @@
                     "discountEur": 13.48,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -14447,7 +14447,7 @@
                     "discountEur": 0.95,
                     "discountPct": 95,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14475,7 +14475,7 @@
                     "discountEur": 2.38,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14504,7 +14504,7 @@
                     "discountEur": 2.67,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14533,7 +14533,7 @@
                     "discountEur": 2.67,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14562,7 +14562,7 @@
                     "discountEur": 2.67,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14590,7 +14590,7 @@
                     "discountEur": 44.07,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14618,7 +14618,7 @@
                     "discountEur": 9.95,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14646,7 +14646,7 @@
                     "discountEur": 3.98,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14674,7 +14674,7 @@
                     "discountEur": 34.97,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English, German"
@@ -14702,7 +14702,7 @@
                     "discountEur": 11.98,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14730,7 +14730,7 @@
                     "discountEur": 7.19,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14758,7 +14758,7 @@
                     "discountEur": 6.88,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Spanish, French, English, ..."
@@ -14786,7 +14786,7 @@
                     "discountEur": 23.96,
                     "discountPct": 80,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14814,7 +14814,7 @@
                     "discountEur": 4.05,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14842,7 +14842,7 @@
                     "discountEur": 13.25,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -14870,7 +14870,7 @@
                     "discountEur": 9.72,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "German"
@@ -14898,7 +14898,7 @@
                     "discountEur": 44.18,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14926,7 +14926,7 @@
                     "discountEur": 39.98,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -14954,7 +14954,7 @@
                     "discountEur": 16.25,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -14982,7 +14982,7 @@
                     "discountEur": 16.25,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -15010,7 +15010,7 @@
                     "discountEur": 3.25,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15039,7 +15039,7 @@
                     "discountEur": 165.55,
                     "discountPct": 92,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -15068,7 +15068,7 @@
                     "discountEur": 130.15,
                     "discountPct": 93,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Spanish"
@@ -15097,7 +15097,7 @@
                     "discountEur": 73.55,
                     "discountPct": 92,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -15126,7 +15126,7 @@
                     "discountEur": 128.75,
                     "discountPct": 92,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Italian"
@@ -15155,7 +15155,7 @@
                     "discountEur": 5.21,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -15183,7 +15183,7 @@
                     "discountEur": 3.5,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15211,7 +15211,7 @@
                     "discountEur": 22.5,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15239,7 +15239,7 @@
                     "discountEur": 4,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15267,7 +15267,7 @@
                     "discountEur": 3.25,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15295,7 +15295,7 @@
                     "discountEur": 3.25,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -15323,7 +15323,7 @@
                     "discountEur": 44.97,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15351,7 +15351,7 @@
                     "discountEur": 22.75,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15379,7 +15379,7 @@
                     "discountEur": 6.5,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15407,7 +15407,7 @@
                     "discountEur": 5.25,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15435,7 +15435,7 @@
                     "discountEur": 7,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -15463,7 +15463,7 @@
                     "discountEur": 31.48,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15491,7 +15491,7 @@
                     "discountEur": 26.45,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -15519,7 +15519,7 @@
                     "discountEur": 5.97,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -15548,7 +15548,7 @@
                     "discountEur": 6.25,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French, English"
@@ -15577,7 +15577,7 @@
                     "discountEur": 4.88,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -15606,7 +15606,7 @@
                     "discountEur": 4.02,
                     "discountPct": 35,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -15635,7 +15635,7 @@
                     "discountEur": 11.2,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -15664,7 +15664,7 @@
                     "discountEur": 17.55,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15693,7 +15693,7 @@
                     "discountEur": 6.44,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15722,7 +15722,7 @@
                     "discountEur": 24.7,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15750,7 +15750,7 @@
                     "discountEur": 19.98,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15779,7 +15779,7 @@
                     "discountEur": 8.98,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "English"
@@ -15807,7 +15807,7 @@
                     "discountEur": 15.92,
                     "discountPct": 80,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15835,7 +15835,7 @@
                     "discountEur": 30.68,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15863,7 +15863,7 @@
                     "discountEur": 30.51,
                     "discountPct": 90,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French, English"
@@ -15891,7 +15891,7 @@
                     "discountEur": 34.42,
                     "discountPct": 85,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15919,7 +15919,7 @@
                     "discountEur": 35.58,
                     "discountPct": 87,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15947,7 +15947,7 @@
                     "discountEur": 30.27,
                     "discountPct": 92,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -15975,7 +15975,7 @@
                     "discountEur": 12.28,
                     "discountPct": 91,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16003,7 +16003,7 @@
                     "discountEur": 57.56,
                     "discountPct": 80,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16031,7 +16031,7 @@
                     "discountEur": 4.75,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16059,7 +16059,7 @@
                     "discountEur": 8.1,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16087,7 +16087,7 @@
                     "discountEur": 11.94,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16115,7 +16115,7 @@
                     "discountEur": 10.74,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16143,7 +16143,7 @@
                     "discountEur": 20.23,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16171,7 +16171,7 @@
                     "discountEur": 12.45,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French, English"
@@ -16199,7 +16199,7 @@
                     "discountEur": 8.92,
                     "discountPct": 75,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16227,7 +16227,7 @@
                     "discountEur": 13.23,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16255,7 +16255,7 @@
                     "discountEur": 16.45,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16283,7 +16283,7 @@
                     "discountEur": 18.9,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16311,10 +16311,10 @@
                     "discountEur": 32.34,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "138831": {
             "id": 138831,
@@ -16339,7 +16339,7 @@
                     "discountEur": 18.16,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16367,7 +16367,7 @@
                     "discountEur": 19.95,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16396,10 +16396,10 @@
                     "discountEur": 17.37,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "149535": {
             "id": 149535,
@@ -16424,7 +16424,7 @@
                     "discountEur": 22.45,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "Dutch, French, German"
@@ -16452,10 +16452,10 @@
                     "discountEur": 13.47,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "112588": {
             "id": 112588,
@@ -16480,10 +16480,10 @@
                     "discountEur": 14.1,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "160002": {
             "id": 160002,
@@ -16508,10 +16508,10 @@
                     "discountEur": 4.05,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "139483": {
             "id": 139483,
@@ -16536,10 +16536,10 @@
                     "discountEur": 8.95,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "7365": {
             "id": 7365,
@@ -16564,7 +16564,7 @@
                     "discountEur": 14.4,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -16593,10 +16593,10 @@
                     "discountEur": 8.94,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "134076": {
             "id": 134076,
@@ -16621,10 +16621,10 @@
                     "discountEur": 7.98,
                     "discountPct": 40,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "115035": {
             "id": 115035,
@@ -16649,10 +16649,10 @@
                     "discountEur": 10.43,
                     "discountPct": 70,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "141064": {
             "id": 141064,
@@ -16677,7 +16677,7 @@
                     "discountEur": 22.14,
                     "discountPct": 60,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "French"
@@ -16705,10 +16705,10 @@
                     "discountEur": 7.95,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "138998": {
             "id": 138998,
@@ -16733,10 +16733,10 @@
                     "discountEur": 3.75,
                     "discountPct": 50,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "178626": {
             "id": 178626,
@@ -16761,10 +16761,10 @@
                     "discountEur": 3.1,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "153533": {
             "id": 153533,
@@ -16789,10 +16789,10 @@
                     "discountEur": 2.18,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "167676": {
             "id": 167676,
@@ -16817,10 +16817,10 @@
                     "discountEur": 4.47,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "178453": {
             "id": 178453,
@@ -16847,10 +16847,10 @@
                     "discountEur": 5.37,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "169049": {
             "id": 169049,
@@ -16876,7 +16876,7 @@
                     "discountEur": 5.98,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -16904,10 +16904,10 @@
                     "discountEur": 4.49,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "176044": {
             "id": 176044,
@@ -16932,10 +16932,10 @@
                     "discountEur": 9.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "English"
         },
         "167555": {
             "id": 167555,
@@ -16961,10 +16961,10 @@
                     "discountEur": 5.85,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "English"
         },
         "168333": {
             "id": 168333,
@@ -16990,10 +16990,10 @@
                     "discountEur": 6.88,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "English"
         },
         "168917": {
             "id": 168917,
@@ -17019,10 +17019,10 @@
                     "discountEur": 11.55,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "English"
         },
         "120410": {
             "id": 120410,
@@ -17048,7 +17048,7 @@
                     "discountEur": 3.15,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17077,7 +17077,7 @@
                     "discountEur": 3.15,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17106,7 +17106,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17135,7 +17135,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17164,7 +17164,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17193,7 +17193,7 @@
                     "discountEur": 0.45,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17222,7 +17222,7 @@
                     "discountEur": 1.59,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17251,7 +17251,7 @@
                     "discountEur": 1.59,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17280,7 +17280,7 @@
                     "discountEur": 1.59,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17309,7 +17309,7 @@
                     "discountEur": 1.59,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17337,10 +17337,10 @@
                     "discountEur": 35.03,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "176902": {
             "id": 176902,
@@ -17365,10 +17365,10 @@
                     "discountEur": 2.67,
                     "discountPct": 30,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "184938": {
             "id": 184938,
@@ -17393,10 +17393,10 @@
                     "discountEur": 25.97,
                     "discountPct": 65,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "185051": {
             "id": 185051,
@@ -17421,10 +17421,10 @@
                     "discountEur": 24.75,
                     "discountPct": 55,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "English"
         },
         "177023": {
             "id": 177023,
@@ -17449,10 +17449,10 @@
                     "discountEur": 0.79,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "English"
         },
         "128175": {
             "id": 128175,
@@ -17477,10 +17477,10 @@
                     "discountEur": 2.29,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French, English"
         },
         "168654": {
             "id": 168654,
@@ -17505,10 +17505,10 @@
                     "discountEur": 1.99,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "English"
         },
         "82199": {
             "id": 82199,
@@ -17533,10 +17533,10 @@
                     "discountEur": 1.99,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "56787": {
             "id": 56787,
@@ -17561,10 +17561,10 @@
                     "discountEur": 1.5,
                     "discountPct": 10,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French, English, German, ..."
         },
         "94819": {
             "id": 94819,
@@ -17589,10 +17589,10 @@
                     "discountEur": 10.49,
                     "discountPct": 25,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "French"
         },
         "184049": {
             "id": 184049,
@@ -17617,10 +17617,10 @@
                     "discountEur": 45.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "Japanese"
         },
         "184040": {
             "id": 184040,
@@ -17645,10 +17645,10 @@
                     "discountEur": 44.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "Japanese"
         },
         "184045": {
             "id": 184045,
@@ -17673,10 +17673,10 @@
                     "discountEur": 44.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "Japanese"
         },
         "184047": {
             "id": 184047,
@@ -17701,10 +17701,10 @@
                     "discountEur": 35.99,
                     "discountPct": 20,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
-            "language": "N/A"
+            "language": "Japanese"
         },
         "113578": {
             "id": 113578,
@@ -17730,7 +17730,7 @@
                     "discountEur": 0,
                     "discountPct": 0,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
@@ -17758,7 +17758,7 @@
                     "discountEur": 0,
                     "discountPct": 0,
                     "inStock": true,
-                    "scrapedAt": "2026-12-29T13:28:54+00:00"
+                    "scrapedAt": "2026-12-29T21:27:35+00:00"
                 }
             ],
             "language": "N/A"
